@@ -24,3 +24,5 @@ class MyApiDefinition : ApiDefinition<ApiComponents> {
 ```
 
 This defines a single endpoint at `/helloworld` that reponds to a GET request with the text "hello, world!".
+
+TODO other methods, path params, request object, custom (non-200) responses, exception mapping, ApiComponents
