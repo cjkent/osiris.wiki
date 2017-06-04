@@ -58,6 +58,8 @@ You will be prompted four times:
 3) Press enter to accept the default suggestion for the package name
 4) Type "y" and press enter to generate the project
 
+The generated project contains a file `ExampleApi.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
+
 # Building and Deploying the Project
 
 Change into the project directory (which has the same name as the `groupId` you entered above) and execute:
