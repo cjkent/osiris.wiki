@@ -50,6 +50,21 @@ get("/orders/{orderId}") { req ->
 }
 ```
 
-A path can contain multiple variable segments, for example `/customers/{customerId}/order/{orderId}` .
+A path can contain multiple variable segments, for example `/customers/{customerId}/orders/{orderId}`.
 
-TODO path params, query params, headers, request body, custom (non-200) responses, exception mapping, ApiComponents, automatic serialisation to JSON, filters, default filters
+# Grouping Endpoints Using `path`
+
+If there are multiple endpoints with a common prefix they can be grouped using the `path` function to avoid repeating the prefix:
+
+```kotlin
+path("/customers") {
+    // The path is /customers/{customerId}
+    get("/{customerId}) -> req
+        ...
+    }
+    // The path is /customers/orders/{orderId}
+    get("/orders/{orderId}) -> req
+        ...
+    }
+}
+```
