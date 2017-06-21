@@ -9,7 +9,7 @@ get("/foo") { req ->
     // Code in here is executed when a request is received for the endpoint
 }
 ```
-This code block is referred to as the "handler". A handler block has a single parameter, normally called `req`. This is a `Request` object and it contains the data provided by the called that made the HTTP request. It contains:
+This code block is referred to as the "handler". A handler block has a single parameter, normally called `req`. This is a `Request` object and it contains the data provided by the caller that made the HTTP request. It contains:
 
 * Request Headers
 * Path parameters
@@ -17,5 +17,38 @@ This code block is referred to as the "handler". A handler block has a single pa
 * The request body (for POST and PUT requests)
 
 # Request Parameters
+
+A request contains three types of parameters - headers, path parameters and query string parameters. These are all instances of the `Params` class which is a wrapper around a `Map<String, String>` that provides some convenience functions.
+
+Parameters can be looked up using the normal map lookup syntax:
+
+````kotlin
+val contentType = req.headers["Content-Type"]
+```
+This lookup is case-insensitive in accordance with the HTTP spec.
+
+## Request Headers
+
+Request headers are available via the request property `Request.headers`.
+
+## Path Parameters
+
+Route definitions can include variable segments - sections of the route that match any value and whose value is available to the handler. For example, consider the route:
+
+```
+/customers/{customerId}/orders/{orderId}
+```
+This contains two variable segments, `customerId` and `orderId`. The path parameters in any request matching the route will contain values for the variables `customerId` and `orderId`. For example, if a request is made to the path
+
+```
+/customers/123/order/789
+```
+the path parameters can be obtained like this:
+
+```kotlin
+get("/customers/{customerId}/orders/{orderId}") { req ->
+    val cId = req.pathParams["customerId"] // cId will be 123
+    val oId = req.pathParams["orderId"]    // oId will be 789
+}
 
 # Request Body
