@@ -55,6 +55,26 @@ Returns the JSON
   }
 ]
 ````
+This also works for classes. Given the following class:
+
+```kotlin
+class Order(id: Long, customerName: String, productId: Long, quantity: Int)
+```
+and the following handler
+```kotlin
+get("/foo") { req ->
+    Order(123, "Alice", 234, 9)
+}
+```
+The response body would contain
+```json
+{
+  "id": 123,
+  "customerName": "Alice",
+  "productId": 234,
+  "quantity": 9
+}
+```
 
 ## Returning Binary Data
 
