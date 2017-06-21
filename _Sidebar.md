@@ -1,4 +1,6 @@
 * [[Home|Home]]
 * [[Getting Started|Getting Started]]
 * [[Creating an API|Creating an API]]
+* [[Handling Requests|Handling Requests]]
+* [[Filters|Filters]]
 * [[Deploying an API|Deploying an API]]
