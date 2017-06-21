@@ -59,11 +59,11 @@ If there are multiple endpoints with a common prefix they can be grouped using t
 ```kotlin
 path("/customers") {
     // The path is /customers/{customerId}
-    get("/{customerId}) -> req
+    get("/{customerId}") -> req
         ...
     }
     // The path is /customers/orders/{orderId}
-    get("/orders/{orderId}) -> req
+    get("/orders/{orderId}") -> req
         ...
     }
 }
