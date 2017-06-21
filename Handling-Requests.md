@@ -56,19 +56,26 @@ the path parameters can be obtained like this:
 get("/customers/{customerId}/orders/{orderId}") { req ->
     val cId = req.pathParams["customerId"] // cId will be 123
     val oId = req.pathParams["orderId"]    // oId will be 789
+    ...
 }
 ```
 ## Query String Parameters
 
-GET requests can contain query string parameters - name / value pairs appended to the request path. The path
+GET requests can contain query string parameters - name / value pairs appended to the request path. 
+These are available via the property `Request.queryParams`. The path
 
 ```
-/foo?baz=123&qux=789
+/foo?bar=123&baz=789
 ```
-contains two query string parameters, `bar`, with a value of 123, and `qux`, with a value of 789.
+contains two query string parameters, `bar` and `baz`.
 
-These are available via the property `Request.queryParams`.
-
+```kotlin
+get("/foo") { req ->
+    val bar = req.queryParams["bar"] // bar will be 123
+    val baz = req.queryParams["baz"] // baz will be 789
+    ...
+}
+```
 # Request Body
 
 Requests with a method of POST or PUT normally contain a body containing data, for example a JSON object or an XML document. This is available via the property `Request.body`.
