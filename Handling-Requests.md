@@ -58,7 +58,7 @@ Returns the JSON
 This also works for classes. Given the following class:
 
 ```kotlin
-class Order(id: Long, customerName: String, productId: Long, quantity: Int)
+class Order(val id: Long, val customerName: String, val productId: Long, val quantity: Int)
 ```
 and the following handler
 ```kotlin
@@ -77,6 +77,8 @@ The response body would contain
 ```
 
 ## Returning Binary Data
+
+If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gateway converts it back to binary before returning it to the caller.
 
 # Controlling Response Headers
 
