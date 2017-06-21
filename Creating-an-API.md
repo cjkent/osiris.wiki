@@ -8,7 +8,7 @@ interface ApiDefinition<in T : ApiComponents> {
 }
 ```
 
-The type parameter and the `ApiComponents` interface can be safely ignored for now. The important thing is the `api` property. This contains our API - the paths, the HTTP methods, the authorisation required to invoke them and the code that runs to handle each request.
+The type parameter and the `ApiComponents` interface can be safely ignored for now. The important thing is the `api` property. This contains our API - the paths, the HTTP methods and the code that runs to handle each request.
 
 A `Api` is created by the `api` function in the package `io.github.cjkent.osiris.api`. This provides a DSL for defining the endpoints and the code that runs when they are invoked. The DSL is inspired by Sinatra and the many frameworks made in its image, such as Spark Java and Scalatra.
 
