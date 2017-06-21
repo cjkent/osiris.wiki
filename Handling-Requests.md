@@ -31,6 +31,12 @@ Note: The block defining the handler is a lambda. In Kotlin, lambdas do not requ
 
 ## Returning an Object
 
+In many APIs the response body contains structured data representing a domain object, for example a person or an order. This must be converted to a string before it can be returned in the response, but doing the same conversion in every handler would be tedious. Therefore a handler can return a value of any type and it will be automatically serialised to a string before being returned in the response. The method of serialisation depends on the type of the return value and the content type of the response.
+
+Note: the default serialisation behaviour can be changed or removed. See the documentation on [filters|Filters] for details.
+
+### JSON
+
 The default content type of APIs defined with API Gateway is JSON, and Osiris follows this convention. Therefore if a handler returns an object other than a string it is converted to JSON. This works for standard data structures such as maps and lists:
 
 ```kotlin
@@ -75,12 +81,17 @@ The response body would contain
   "quantity": 9
 }
 ```
+Note: If the content type is changed from the default (`application/json`) then values are not automatically converted to JSON.
 
-## Returning Binary Data
+### Binary Data
 
-If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gateway converts it back to binary before returning it to the caller.
+If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gateway converts it back to binary before returning it to the caller. This does not work if the content type of the response is `application/json`. See the next section for details of controlling the response headers including the content type.
 
 # Controlling Response Headers
+
+The preceding examples have all shown objects returned from handlers that are used to populate the body of the response. But they have not mentioned the response status or headers. In fact, if the handler returns an object the status is 200 (OK) and the `Content-Type` header is `application/json`. No other headers are populated.
+
+If the handler needs to use a non-default value for the status or populate the response headers it can return a `Response`. A `Response` contains the status code, a map of headers and the body. The body can be an object of any type, and it is automatically 
 
 # Request Parameters
 
