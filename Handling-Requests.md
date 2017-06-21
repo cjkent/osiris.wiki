@@ -29,11 +29,11 @@ This lookup is case-insensitive in accordance with the HTTP spec.
 
 ## Request Headers
 
-Request headers are available via the request property `Request.headers`.
+Request headers are available via the property `Request.headers`.
 
 ## Path Parameters
 
-Route definitions can include variable segments - sections of the route that match any value and whose value is available to the handler. For example, consider the route:
+Route definitions can include variable segments - sections of the route that match any value and whose value is available to the handler. These are available via the property `Request.pathParams`. For example, consider the route:
 
 ```
 /customers/{customerId}/orders/{orderId}
@@ -50,5 +50,15 @@ get("/customers/{customerId}/orders/{orderId}") { req ->
     val cId = req.pathParams["customerId"] // cId will be 123
     val oId = req.pathParams["orderId"]    // oId will be 789
 }
+```
+## Query String Parameters
+
+GET requests can contain query string parameters - name / value pairs appended to the request path. The path
+```
+/foo?baz=123&qux=789
+```
+contains two query string parameters, `bar`, with a value of 123, and `qux`, with a value of 789.
+
+These are available via the property `Request.queryParams`.
 
 # Request Body
