@@ -3,7 +3,7 @@ This page provides a guide to creating an API with Osiris. Many of the features 
 In order to create an API, the minimum you must do is create in implementation of the interface `ApiDefinition`. It is a very simple interface with a single property containing the API
 
 ```kotlin
-interface ApiDefinition<in T : ApiComponents> {
+interface ApiDefinition<T : ApiComponents> {
     val api: Api<T>
 }
 ```
