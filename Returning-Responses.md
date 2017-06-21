@@ -95,11 +95,12 @@ A response is built using a `ResponseBuilder`. A builder can be obtained from th
 post("/orders") { req ->
     // Create a new order from the data in the request
     val orderId = createOrder(...)
+    val body = ...
     // Return a response with the location
     req.responseBuilder()
         .status(201)
         .header("Location", "https://example.com/orders/$orderId")
-        .build()
+        .build(body)
 }
 ```
 The response builder returned by `responseBuilder` is already populated with the default response headers so the caller only needs to specify the headers that are not included by default or where the default value needs to be overwritten.
