@@ -10,9 +10,11 @@ interface ApiDefinition<in T : ApiComponents> {
 
 The type parameter and the `ApiComponents` interface can be safely ignored for now. The important thing is the `api` property. This contains our API - the paths, the HTTP methods and the code that runs to handle each request.
 
-A `Api` is created by the `api` function in the package `io.github.cjkent.osiris.api`. This provides a DSL for defining the endpoints and the code that runs when they are invoked. The DSL is inspired by Sinatra and the many frameworks made in its image, such as Spark Java and Scalatra.
+A `Api` is created by the `api` function in the package `io.github.cjkent.osiris.api`. This provides a DSL for defining the endpoints and the code that runs when they are invoked. The DSL is inspired by Sinatra and the many similar frameworks such as Spark Java and Scalatra.
 
-The simplest possible API definition looks something like this:
+# Creating an Endpoint
+
+The simplest possible endpoint looks something like this:
 
 ```kotlin
 class MyApiDefinition : ApiDefinition<ApiComponents> {
@@ -25,6 +27,29 @@ class MyApiDefinition : ApiDefinition<ApiComponents> {
 }
 ```
 
-This defines a single endpoint at `/helloworld` that reponds to a GET request with the text "hello, world!".
+This defines a single endpoint at `/helloworld` that reponds to a GET request with the text "hello, world!". The parameter `req` is a `Request` instance containing the headers, parameter and body of the HTTP request. This is covered in detail later.
 
-TODO other methods, path params, request object, custom (non-200) responses, exception mapping, ApiComponents, automatic serialisation to JSON
+There are functions similar to `get` for defining endpoints to handle the other HTTP methods: `post`, `put`, `update` and `delete`.
+
+# Paths Containing Variables
+
+Routes can be defined containing variable segments that match any path. For example
+
+```kotlin
+get("/orders/{orderId}") { req ->
+    ...
+}
+```
+
+The value of the variable `orderId` is available from the `pathParams` property of the request:
+
+```kotlin
+get("/orders/{orderId}") { req ->
+    val orderId = req.pathParams["orderId"]
+    ...
+}
+```
+
+A path can contain multiple variable segments, for example `/customers/{customerId}/order/{orderId}` .
+
+TODO path params, query params, headers, request body, custom (non-200) responses, exception mapping, ApiComponents, automatic serialisation to JSON, filters, default filters
