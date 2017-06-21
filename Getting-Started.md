@@ -60,7 +60,7 @@ You will be prompted four times:
 
 The generated project contains a file `ExampleApi.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
 
-# Building and Deploying the Project
+# Building and Deploying the Example API
 
 Change into the project directory (which has the same name as the `groupId` you entered above) and execute:
 
@@ -68,7 +68,7 @@ Change into the project directory (which has the same name as the `groupId` you 
 mvn deploy
 ```
 
-This builds the project and deploys it to AWS. You should see output ending with something like this:
+This builds the project and deploys the API to AWS. You should see output ending with something like this:
 
 ```
 [INFO] Creating Lambda function 'example-api'
