@@ -79,7 +79,7 @@ If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gate
 
 # Controlling Response Headers
 
-In the preceding examples the handler had returned an object that is used to populate the response body. But there has been no mention of the response status or response headers. 
+In the preceding examples the handler returned an object that is used to populate the response body. But there has been no mention of the response status or response headers. 
 
 In fact, if the handler returns an object the status is 200 (OK) and the `Content-Type` header is `application/json`. No other headers are populated.
 
