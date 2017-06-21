@@ -25,7 +25,14 @@ Parameters can be looked up using the normal map lookup syntax:
 ```kotlin
 val contentType = req.headers["Content-Type"]
 ```
-This lookup is case-insensitive in accordance with the HTTP spec.
+This lookup is case-insensitive in accordance with the HTTP spec. If a parameter is not found with the specified name then `null` is returned.
+
+If a parameter is required it can be looked up using the `Params.required` function:
+
+```kotlin
+val contentType = req.headers.required("Content-Type")
+```
+If there is no parameter found with the specified name an `IllegalArgumentException` is thrown. This is automatically translated to a response with a status of 400 (bad request).
 
 ## Request Headers
 
@@ -54,6 +61,7 @@ get("/customers/{customerId}/orders/{orderId}") { req ->
 ## Query String Parameters
 
 GET requests can contain query string parameters - name / value pairs appended to the request path. The path
+
 ```
 /foo?baz=123&qux=789
 ```
@@ -62,3 +70,5 @@ contains two query string parameters, `bar`, with a value of 123, and `qux`, wit
 These are available via the property `Request.queryParams`.
 
 # Request Body
+
+Requests with a method of POST or PUT normally contain a body containing data, for example a JSON object or an XML document. This is available via the property `Request.body`.
