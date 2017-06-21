@@ -91,7 +91,9 @@ If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gate
 
 # Controlling Response Headers
 
-The preceding examples have all shown objects returned from handlers that are used to populate the body of the response. But they have not mentioned the response status or headers. In fact, if the handler returns an object the status is 200 (OK) and the `Content-Type` header is `application/json`. No other headers are populated.
+In the preceding examples the handler had returned an object that is used to populate the response body. But there has been no mention of the response status or response headers. 
+
+In fact, if the handler returns an object the status is 200 (OK) and the `Content-Type` header is `application/json`. No other headers are populated.
 
 ## The `Response` Class
 
@@ -112,7 +114,6 @@ post("/orders") { req ->
         .build()
 }
 ```
+The response builder returned by `responseBuilder` is already populated with the default response headers so the caller only needs to specify the headers that are not included by default or where the default value needs to be overwritten.
 
-# Request Parameters
-
-# The Request Body
+Note: The default set of response headers only includes `Content-Type` = `application/json`. The defaults can be changed using [[filters|Filters]].
