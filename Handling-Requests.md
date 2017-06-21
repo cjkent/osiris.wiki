@@ -1,6 +1,6 @@
 There are two distinct parts to the definition of an endpoint. 
 
-The first part is the function call that defines the route, for example `get("/foo")`, defining an endpoint at the path `/foo` that responds to HTTP GET requests. 
+The first part is the function call that defines the route, for example `get("/foo")`. This defines an endpoint at the path `/foo` that responds to HTTP GET requests. 
 
 The second part is the code that gets executed when a request is received. This is the block passed to the `get` method:
 
@@ -25,15 +25,40 @@ get("/foo") { req ->
 }
 ```
 
-The response body from the `/foo` endpoint contains "hello, world!".
+The body of a response to a GET request to the `/foo` endpoint contains "hello, world!".
 
 Note: The block defining the handler is a lambda. In Kotlin, lambdas do not require the `return` keyword to return a value. The return value of the block is the last value in the block.
 
 ## Returning an Object
 
+The default content type of APIs defined with API Gateway is JSON, and Osiris follows this convention. Therefore if a handler returns an object other than a string it is converted to JSON. This works for standard data structures such as maps and lists:
+
+```kotlin
+get("/foo") { req ->
+    listOf(
+        mapOf("name" to "Bob", "age" to 54),
+        mapOf("name" to "Trevor", "age" to 27))
+}
+```
+
+Returns the JSON
+
+````json
+[
+  {
+    "name": "Bob",
+    "age": 54
+  },
+  {
+    "name": "Trevor",
+    "age": 27
+  }
+]
+````
+
 ## Returning Binary Data
 
-## Returning a `Response`
+# Controlling Response Headers
 
 # Request Parameters
 
