@@ -31,9 +31,11 @@ Note: The block defining the handler is a lambda. In Kotlin, lambdas do not requ
 
 ## Returning an Object
 
-In many APIs the response body contains structured data representing a domain object, for example a person or an order. This must be converted to a string before it can be returned in the response, but doing the same conversion in every handler would be tedious. Therefore a handler can return a value of any type and it will be automatically serialised to a string before being returned in the response. The method of serialisation depends on the type of the return value and the content type of the response.
+In many APIs the response body contains structured data representing a domain object, for example a person or an order. This must be converted to a string before it can be returned in the response, but doing the same conversion in every handler would be tedious. 
 
-Note: the default serialisation behaviour can be changed or removed. See the documentation on [filters|Filters] for details.
+Therefore a handler can return a value of any type and it will be automatically serialised to a string before being returned in the response. The method of serialisation depends on the type of the return value and the content type of the response.
+
+Note: the default serialisation behaviour can be changed or removed. See the documentation on [[filters|Filters]] for details.
 
 ### JSON
 
@@ -91,7 +93,25 @@ If a handler returns a `ByteArray` it is serialised to a Base64 string. API Gate
 
 The preceding examples have all shown objects returned from handlers that are used to populate the body of the response. But they have not mentioned the response status or headers. In fact, if the handler returns an object the status is 200 (OK) and the `Content-Type` header is `application/json`. No other headers are populated.
 
-If the handler needs to use a non-default value for the status or populate the response headers it can return a `Response`. A `Response` contains the status code, a map of headers and the body. The body can be an object of any type, and it is automatically 
+## The `Response` Class
+
+If the handler needs to use a non-default value for the status or populate the response headers it can return a `Response`. A response contains the status code, a map of headers and the body. The body can be an object of any type, and it is automatically converted in the same way as an object returned directly from a handler.
+
+## Building a Response
+
+A response is built using a `ResponseBuilder`. A builder can be obtained from the `responseBuilder` function on the request passed to a handler:
+
+```kotlin
+post("/orders") { req ->
+    // Create a new order from the data in the request
+    val orderId = createOrder(...)
+    // Return a response with the location
+    req.responseBuilder()
+        .status(201)
+        .header("Location", "https://example.com/orders/$orderId")
+        .build()
+}
+```
 
 # Request Parameters
 
