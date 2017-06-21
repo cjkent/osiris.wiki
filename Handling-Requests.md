@@ -22,7 +22,7 @@ A request contains three types of parameters - headers, path parameters and quer
 
 Parameters can be looked up using the normal map lookup syntax:
 
-````kotlin
+```kotlin
 val contentType = req.headers["Content-Type"]
 ```
 This lookup is case-insensitive in accordance with the HTTP spec.
