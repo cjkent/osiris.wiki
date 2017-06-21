@@ -3,5 +3,6 @@
 * [[Creating an API|Creating an API]]
 * [[Handling Requests|Handling Requests]]
 * [[Returning Responses|Returning Responses]]
+* [[Using Components|Using Components]]
 * [[Filters|Filters]]
 * [[Deploying an API|Deploying an API]]
