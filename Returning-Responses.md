@@ -55,12 +55,12 @@ Returns the JSON
 This also works for classes. Given the following class:
 
 ```kotlin
-class Order(val id: Long, val customerName: String, val productId: Long, val quantity: Int)
+class Order(val id: Long, val customerName: String, val productId: Long)
 ```
 and the following handler
 ```kotlin
 get("/foo") { req ->
-    Order(123, "Alice", 234, 9)
+    Order(123, "Alice", 234)
 }
 ```
 The response body would contain
@@ -68,8 +68,7 @@ The response body would contain
 {
   "id": 123,
   "customerName": "Alice",
-  "productId": 234,
-  "quantity": 9
+  "productId": 234
 }
 ```
 Note: If the content type is changed from the default (`application/json`) then values are not automatically converted to JSON.
