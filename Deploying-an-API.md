@@ -38,7 +38,7 @@ The plugin configuration contains a number of parameters used when deploying the
         <apiName>example-api</apiName>
         <region>eu-west-1</region>
         <apiDefinitionClass>com.example.ExampleApiDefinition</apiDefinitionClass>
-        <componentsProviderClass>com.example.ExampleComponentsImpl</componentsProviderClass>
+        <componentsClass>com.example.ExampleComponentsImpl</componentsClass>
         <deploymentStage>dev</deploymentStage>
         <environmentVariables>
             <EXAMPLE_ENVIRONMENT_VARIABLE>Bob</EXAMPLE_ENVIRONMENT_VARIABLE>
