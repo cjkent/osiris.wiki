@@ -1,8 +1,8 @@
 There are two distinct parts to the definition of an endpoint. 
 
-The first part is the function call that defines the route, for example `get("/foo")`. This defines an endpoint at the path `/foo` that responds to GET requests. 
+The first part defines the route, for example `get("/foo")`. This defines an endpoint at the path `/foo` that responds to GET requests. 
 
-The second part is the code that gets executed when a request is received. This is the block passed to the `get` method:
+The second part is the code that gets executed when a request is received. This is the block passed to the `get` function:
 
 ```kotlin
 get("/foo") { req ->
