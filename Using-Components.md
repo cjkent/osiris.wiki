@@ -4,22 +4,24 @@ An `ApiDefinition` is created in two different places. An `ApiDefinition` instan
 
 If the components were properties of the API definition then database connections and message publishers would be created when running a Maven deployment from your development machine.
 
-# Providing Components Using `ApiComponents`
+# Using a `ComponentsProvider`
 
-The solution to this problem is provided by the `ApiComponents` interface. When defining an API using the `api` function, the caller must provide a `KClass` object representing a subtype of `ApiComponents`. At runtime an instance of this class is created and its properties are available in the handlers. But at deployment time no instance is required as the handlers are not executed.
+The solution to this problem is provided by the `ComponentsProvider` interface. When defining an API using the `api` function, the caller must provide a `KClass` object representing a subtype of `ComponentsProvider`. At runtime an instance of this class is created and its properties (the components) are available in the handlers. But at deployment time no instance is required as the handlers are not executed.
 
 This is best demonstrated with an example:
 
 ```kotlin
-// Class that implements ApiComponents and exposes the components used by the handlers
+// Class that implements ComponentsProvider and 
+// exposes the components used by the handlers
 class MyComponents(
     val dataStore: DataStore, 
     val messagePublisher: MessagePublisher
-) : ApiComponents
+) : ComponentsProvider
 
 class MyApiDefinition : ApiDefinition<MyComponents> {
 
-    // Create an API whose handlers can access the properties of the MyComponents class
+    // Create an API whose handlers can access the 
+    // properties of the MyComponents class
     override val api = api(MyComponents::class) {
 
         get("/orders/{orderId}") { req ->
