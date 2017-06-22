@@ -40,10 +40,20 @@ class MyApiDefinition : ApiDefinition<MyComponents> {
     }
 }
 ```
-In technical terms, the components object is the implicit receiver of the lambda expression that defines a handler.
+In technical terms, the components provider is the implicit receiver of the lambda expression that defines a handler.
 
 # Creating Components
 
+When an application is started, the components provider must be created by the library. There are two ways to do this.
+
 ## No-args Constructor
 
+This simplest way is for the components provider class to provide a constructor with no parameters. This allows Osiris to create an instance of the provider and pass it to the handlers when handling requests.
+ 
+The components provider must be able to read any configuration it requires when it is created. In AWS the configuration is normally provided using environment variables.
+
 ## Components Factory
+
+A more flexible way to build the components provider is to define a `ComponentsFactory`. The factory must have a no-args constructor and is used to build the provider. This approach works better if you want to use a dependency injection library to build the components.
+
+The factory must be able to read any configuration it requires when it is created. This is normally done using environment variables in AWS.
