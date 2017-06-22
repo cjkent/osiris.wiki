@@ -39,3 +39,9 @@ class MyApiDefinition : ApiDefinition<MyComponents> {
 }
 ```
 In technical terms, the components object is the implicit receiver of the lambda expression that defines a handler.
+
+# Creating Components
+
+## No-args Constructor
+
+## Components Factory
