@@ -5,7 +5,7 @@ Exception Type | HTTP Status | HTTP Status Name
 `IllegalArgumentException` | 400 | Bad Request
 `DataNotFoundException` | 404 | Not Found
 `ForbiddenException` | 403 | Forbidden
-`HttpException` | From exception | From exception
+`HttpException` | Taken from exception | Taken from exception
 All other exceptions | 500 | Server Error
 
 # `HttpException`
