@@ -79,3 +79,10 @@ get("/foo") { req ->
 # Request Body
 
 Requests with a method of POST or PUT normally contain a body containing data, for example a JSON object or an XML document. This is available via the property `Request.body`.
+
+The body provided by API Gateway is a string. API Gateway also includes a flag indicating whether the body contains Base64 encoded binary data. The type of `Request.body` is `Any?`, i.e. it can be any type and may be `null`. In practice, it will be:
+
+* `null` - if the request did not include a body
+* `String` - if the request included a body that is not Base64 encoded
+* `Base64String` - if the request included a body containing binary data encoded as a Base64 string
+* Something else - if a [[filter|Filters]] has decoded the body into an object
