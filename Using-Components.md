@@ -11,19 +11,27 @@ The solution to this problem is provided by the `ApiComponents` interface. When 
 This is best demonstrated with an example:
 
 ```kotlin
-class MyComponents(val dataStore: DataStore, val messagePublisher: MessagePublisher) : ApiComponents
+// Class that implements ApiComponents and exposes the components used by the handlers
+class MyComponents(
+    val dataStore: DataStore, 
+    val messagePublisher: MessagePublisher
+) : ApiComponents
 
 class MyApiDefinition : ApiDefinition<MyComponents> {
 
-    override val api = api(TestComponents::class) {
+    // Create an API whose handlers can access the properties of the MyComponents class
+    override val api = api(MyComponents::class) {
 
         get("/orders/{orderId}") { req ->
             val orderId = req.pathParams["orderId"]
+            // Use the property MyComponents.dataStore without qualifying it
             dataStore.loadOrderDetails(orderId)
         }
 
         post("/orders") { req ->
             val order = createOrder(req.body)
+            // Use the properties MyComponents.dataStore and
+            // MyComponents.messagePublisher without qualification
             dataStore.saveOrderDetails(order)
             messagePublisher.publish(order)
         }
