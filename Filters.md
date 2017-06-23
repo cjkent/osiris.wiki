@@ -115,7 +115,7 @@ filter { req, handler ->
 
 # Default Filters
 
-By default, all APIs created with Osiris contain a number of filters that provide some useful default behaviour. This includes:
+By default, all APIs created with Osiris contain a number of filters that provide some useful behaviour. This includes:
 
 * Catching exceptions thrown by filters and handlers and returning responses with an error status
 * Serialising objects returned in the response body to JSON
