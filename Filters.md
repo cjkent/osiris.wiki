@@ -85,13 +85,80 @@ filter { req, handler ->
 }
 ```
 
+## Bypassing the Handler #1
+
+If the user isn't authorised to access the resource this filter throws an exception that is mapped to a status of  403 (forbidden):
+
+```kotlin
+filter { req, handler ->
+    if (!isAuthorised(req)) throw ForbiddenException()
+    handler(this, req)
+}
+```
+
+## Bypassing the Handler #2
+
+If the user isn't authorised to access the resource this filter returns a response without invoking the handler:
+
+```kotlin
+filter { req, handler ->
+    if (isAuthorised(req)) {
+        handler(this, req)
+    } else {
+        req.responseBuilder()
+            .status(403)
+            .header(HttpHeaders.CONTENT_TYPE, ContentTypes.TEXT_PLAIN)
+            .build("Forbidden")
+    }
+}
+```
+
+# Default Filters
+
+By default, all APIs created with Osiris contain a number of filters that provide some useful default behaviour. This includes:
+
+* Catching exceptions thrown by filters and handlers and returning responses with an error status
+* Serialising objects returned in the response body to JSON
+* Serialising binary data returned into the response body to a Base64 string
+* Setting the default response content type to `application/json`
+
+These filters are not defined in-line in the API definition. They are passed as a default arguments to the `api` function when the API is created. Passing filters to this fuction allows the default filters to be changed or removed if different behaviour is needed.
+ 
+## Removing the Default Filters
+ 
+When creating the API, pass the return value of the `noFilters` function to the `api` function:
+ 
+ ```kotlin
+ override val api = api(MyComponents::class, noFilters()) {
+    ...
+ }
+ ```
+
+## Replacing the Default Filters
+
+Filters that are only useful in one API should be defined in-line in the API definition using a `filter` block. However, it can be useful to have a standard set of filters that can be reused across multiple APIs.
+
+Filters are defined outside an API definition using the function `defineFilter`. The syntax is exactly the same as defining a filter in an API definition:
+
+ ```kotlin
+ val filter = defineFilter { req, handler ->
+    ...
+ }
+ ```
+
+Filters defined using `defineFilter` apply to all endpoints.
+
+The list of the filters should be passed as the second argument to the `api` function when defining the API:
+
+ ```kotlin
+ val MY_STANDARD_FILTERS: List<Filter<MyComponentsProvider>> = ... 
+ 
+ override val api = api(MyComponents::class, MY_STANDARD_FILTERS) {
+    ...
+ }
+ ```
 
 TODO
-* skipping the handler? auth?
-* default filters
-  * removing them
-  * replacing them
-    * defining filters outside an API definition using defineFilter
-    * examples? 
-        * API using just XML
-        * (de)serialising request / response payload according to content type / accept
+* examples? 
+    * API using just XML
+    * (de)serialising request / response payload according to content type / accept headers
