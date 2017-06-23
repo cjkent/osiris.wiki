@@ -18,7 +18,7 @@ This filter definition does not include a path so the filter is applied to all e
 filter { req, handler ->
     log.debug("request received: {}", req)
     val res = handler(this, req)
-    log.debug("response received: {}", response)
+    log.debug("response received: {}", res)
     res
 }
 ```

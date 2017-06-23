@@ -38,7 +38,7 @@ role | The AWS role used by the lambda (optional)
 
 ## role
 
-The configuration property `role` is optional. It specifies the ARN (AWS identifier) of the role that the lambda uses when executing. If it is not specified a new role will be created. The role name is taken from the project `groupId`. If a role with that name already exists it will be used.
+The configuration property `role` is optional. It specifies the ARN (AWS identifier) of the role that the lambda uses when executing. If it is not specified a new role will be created. The role name is taken from the project `groupId` with `-execute-lambda` appended. For example `foo-api-execute-lambda`. If a role with that name already exists it will be used.
 
 # Example Plugin Configuration
 
