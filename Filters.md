@@ -17,9 +17,9 @@ This filter definition does not include a path so the filter is applied to all e
 ```kotlin
 filter { req, handler ->
     log.debug("request received: {}", req)
-    val response = handler(this, req)
+    val res = handler(this, req)
     log.debug("response received: {}", response)
-    response
+    res
 }
 ```
 
@@ -60,7 +60,9 @@ filter("/foo/*/bar") { req, handler ->
 }
 ```
 
-# Amending the Request
+# Adding Logic to Request Handling
+
+## Amending the Request
 
 This filter invokes the handler after adding a custom header to the request:
 
@@ -71,20 +73,20 @@ filter { req, handler ->
 }
 ```
 
-# Amending the Response
+## Amending the Response
 
 This filter invokes the handler and amends the response before returning it:
 
 ```kotlin
 filter { req, handler ->
-    val response = handler(this, req)
+    val res = handler(this, req)
+    // Change the response body to make it more SHOUTY
+    res.copy(body = (response.body as String).toUpperCase())
 }
 ```
 
 
 TODO
-* modifying the request
-* modifying the response
 * skipping the handler? auth?
 * default filters
   * removing them
