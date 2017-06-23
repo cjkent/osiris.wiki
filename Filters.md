@@ -1,8 +1,10 @@
-Filters are a way of adding functionality to an API by executing logic before a handler is invoked or after it returns. When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler and it can examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
+Filters are a way of adding functionality to an API by executing logic before a handler is invoked or after it returns. 
+
+When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler and it can examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
 
 Filters can be applied to all endpoints in an API or they can apply to a subset of endpoints or just a single endpoint. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
 
-Filters are used to implement much of the default behaviour of Osiris, including error handling, response body serialisation and setting the default response headers. These filters can be removed and replaced if you wish the change the defaults. 
+Filters are used to implement much of the default behaviour of Osiris, including error handling, response body serialisation and setting the default response headers. These filters can be removed and replaced to change the default behaviour. 
 
 # Defining a Filter
 
@@ -60,6 +62,24 @@ filter("/foo/*/bar") { req, handler ->
 
 # Amending the Request
 
+This filter invokes the handler after adding a custom header to the request:
+
+```kotlin
+filter { req, handler ->
+    val newReq = req.copy(headers = req.headers + ("Custom-Header" to "foo"))
+    handler(this, newRew)
+}
+```
+
+# Amending the Response
+
+This filter invokes the handler and amends the response before returning it:
+
+```kotlin
+filter { req, handler ->
+    val response = handler(this, req)
+}
+```
 
 
 TODO
