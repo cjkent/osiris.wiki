@@ -62,8 +62,8 @@ path("/customers") {
     get("/{customerId}") -> req
         ...
     }
-    // The path is /customers/orders/{orderId}
-    get("/orders/{orderId}") -> req
+    // The path is /customers/{customerId}/orders/{orderId}
+    get("/{customerId}/orders/{orderId}") -> req
         ...
     }
 }
