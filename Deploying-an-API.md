@@ -7,7 +7,7 @@ The project created by the archetype contains a `pom.xml` file with configuratio
 1) An AWS account. See [here](https://aws.amazon.com/account/)
 1) An AWS user with administrator permissions. See [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html)
 1) AWS user credentials. See [here](http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html#credentials-default)
- 
+
 # Deploying an API
 
 An API is deployed to AWS using the `deploy` goal in Maven. The example API in the project created by the Osiris Maven archetype can be immediately deployed to AWS with the following command:
@@ -29,17 +29,20 @@ The plugin configuration contains a number of parameters used when deploying the
 
 Property | Description
 ---|---
-region | The AWS region to which the API is deployed. Default is `eu-west-1`
+region | The AWS region to which the API is deployed. Defaults to `eu-west-1`
 apiDefinitionClass | The class implementing `ApiDefinition`
 componentsClass | The class implementing `ComponentsProvider` or `ComponentsFactory`
 deploymentStage | The API Gateway stage to which the API is deployed. Defaults to `dev`
 environmentVariables | The environment variables used for configuration
 role | The AWS role used by the lambda (optional)
 
-TODO explain role
-TODO mention profiles for deployment
+## role
 
+The configuration property `role` is optional. It specifies the ARN (AWS identifier) of the role that the lambda uses when executing. If it is not specified a new role will be created. The role name is taken from the project `groupId`. If a role with that name already exists it will be used.
 
+# Example Plugin Configuration
+
+This is an example of the plugin configuration created by the archetype:
 
 ```xml
 <plugin>
@@ -59,3 +62,23 @@ TODO mention profiles for deployment
     ...
 </plugin>
 ```
+
+# Deployment Details
+
+When an API is it creates or modifies the following resources in AWS
+
+## API Gateway API
+
+The deployment creates or modifies an API in API Gateway. The API name is taken from the project `groupId`. An endpoint is created for every route in the API definition.
+
+If an API exists with the same name as the `groupId` it is reused. This ensures that the URL of the deployed API does not change every time it is deployed. All endpoints are removed from the existing API before the new endpoints are created.
+
+## Lambda Function
+
+One lambda function is created to handle all requests from the API. Its name is taken from the `groupId` of the project.
+
+If a function exists with the same name as the `groupId` it is updated during deployment.
+
+## Role
+
+A role is created for the lambda function unless the `role` element is specified in the plugin configuration. The role name is taken from the project `groupId`.

@@ -27,7 +27,7 @@ class MyApiDefinition : ApiDefinition<ComponentsProvider> {
 }
 ```
 
-This defines a single endpoint at `/helloworld` that reponds to a GET request with the text "hello, world!". The parameter `req` is a `Request` instance containing the headers, parameter and body of the HTTP request. This is covered in detail later.
+This defines a single endpoint at `/helloworld` that responds to a GET request with the text "hello, world!". The parameter `req` is a `Request` instance containing the headers, parameter and body of the HTTP request. This is covered in detail later.
 
 There are functions similar to `get` for defining endpoints to handle the other HTTP methods: `post`, `put`, `update` and `delete`.
 
