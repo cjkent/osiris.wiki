@@ -81,7 +81,7 @@ This filter invokes the handler and amends the response before returning it:
 filter { req, handler ->
     val res = handler(this, req)
     // Change the response body to make it more SHOUTY
-    res.copy(body = (response.body as String).toUpperCase())
+    res.copy(body = (res.body as? String)?.toUpperCase())
 }
 ```
 
