@@ -2,7 +2,7 @@ Filters are a way of adding functionality to an API by executing logic before a 
 
 When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler and it can examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
 
-Filters can be applied to all endpoints in an API or they can apply to a subset of endpoints or just a single endpoint. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
+Filters can be applied to all endpoints in an API or they can apply to a subset of endpoints. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
 
 Filters are used to implement much of the default behaviour of Osiris, including error handling, response body serialisation and setting the default response headers. These filters can be removed and replaced to change the default behaviour. 
 
@@ -151,7 +151,7 @@ Filters defined using `defineFilter` apply to all endpoints.
 The list of the filters should be passed as the second argument to the `api` function when defining the API:
 
  ```kotlin
- val MY_STANDARD_FILTERS: List<Filter<MyComponentsProvider>> = ... 
+ val MY_STANDARD_FILTERS: List<Filter<MyComponents>> = ... 
  
  override val api = api(MyComponents::class, MY_STANDARD_FILTERS) {
     ...
