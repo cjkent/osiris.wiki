@@ -7,6 +7,10 @@
     1) JDK8
     1) Maven
 
+Maven is required because Osiris provides a Maven archetype (project template) to create new projects and a Maven plugin to deploy to AWS.
+
+It should be fairly straightforward to integrate the deployment with other build systems and this may be implemented in a future release.
+
 # Creating a Project
 
 Osiris includes a Maven archetype - a template used to build projects including an example API definition and the Maven configuration needed to build and deploy the API.
