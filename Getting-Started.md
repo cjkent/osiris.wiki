@@ -8,39 +8,6 @@
     1) JDK8
     1) Maven
 
-# Getting Osiris
-
-Osiris is at a very early stage and not yet available in Maven Central. Therefore you need to clone it from GitHub and build it yourself. If you are not confident doing this then you should probably hold off using it for now :)
-
-Open a terminal and clone the project:
-
-```
- git clone https://github.com/cjkent/osiris.git
-```
-
-Change into the project directory:
-
-```
-cd osiris
-```
-
-Build and install using Maven:
-
-```
-mvn install
-```
-
-You should see a lot of output ending with a message something like this:
-
-```shell
-[INFO] BUILD SUCCESS
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time: 46.090 s
-[INFO] Finished at: 2017-06-04T19:04:31+01:00
-[INFO] Final Memory: 42M/825M
-[INFO] ------------------------------------------------------------------------
-```
-
 # Creating a Project
 
 Osiris includes a Maven archetype - a template used to build projects including an example API definition and the Maven configuration needed to build and deploy the API.
