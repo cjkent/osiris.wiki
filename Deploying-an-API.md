@@ -32,13 +32,19 @@ Property | Description
 region | The AWS region to which the API is deployed. Defaults to `eu-west-1`
 apiDefinitionClass | The class implementing `ApiDefinition`
 componentsClass | The class implementing `ComponentsProvider` or `ComponentsFactory`
-deploymentStage | The API Gateway stage to which the API is deployed. Defaults to `dev`
+stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
 role | The AWS role used by the lambda (optional)
 
 ## role
 
 The configuration property `role` is optional. It specifies the ARN (AWS identifier) of the role that the lambda uses when executing. If it is not specified a new role will be created. The role name is taken from the project `groupId` with `-execute-lambda` appended. For example `foo-api-execute-lambda`. If a role with that name already exists it will be used.
+
+## stages
+
+The `stages` section defines the stages to which the API is deployed, specifies the stage variables available to the code and controls whether the API is deployed to each stage when it is update.
+
+The configuration property `deployOnUpdate` controls whether the API is deployed to a stage when it is updated using `mvn deploy`. When an API is deployed for the first time it is deployed to all stages defined in the configuration. When an existing API is redeployed using `mvn deploy`, only the stages where `deployOnUpdate` is true are automatically deployed. Any other stages must be deployed by hand. This allows (for example) the `dev` stage to be updated continuously during development without deploying changes to the `prod` stage until they are fully tested.
 
 # Example Plugin Configuration
 
@@ -54,7 +60,24 @@ This is an example of the plugin configuration created by the archetype:
         <region>eu-west-1</region>
         <apiDefinitionClass>com.example.ExampleApiDefinition</apiDefinitionClass>
         <componentsClass>com.example.ExampleComponentsImpl</componentsClass>
-        <deploymentStage>dev</deploymentStage>
+        <stages>
+            <dev>
+                <deployOnUpdate>true</deployOnUpdate>
+                <description>Development stage</description>
+                <variables>
+                    <var1>devValue1</var1>
+                    <var2>devValue2</var2>
+                </variables>
+            </dev>
+            <prod>
+                <deployOnUpdate>false</deployOnUpdate>
+                <description>Production stage</description>
+                <variables>
+                    <var1>prodValue1</var1>
+                    <var2>prodValue2</var2>
+                </variables>
+            </prod>
+        </stages>
         <environmentVariables>
             <EXAMPLE_ENVIRONMENT_VARIABLE>Bob</EXAMPLE_ENVIRONMENT_VARIABLE>
         </environmentVariables>
