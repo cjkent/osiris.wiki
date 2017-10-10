@@ -4,6 +4,7 @@
 * [[Handling Requests|Handling Requests]]
 * [[Returning Responses|Returning Responses]]
 * [[Using Components|Using Components]]
+* [[Static Files|Static Files]]
 * [[Error Handling|Error Handling]]
 * [[Filters|Filters]]
 * [[Deploying an API|Deploying an API]]

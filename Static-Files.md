@@ -1,0 +1,28 @@
+Osiris can be configured to serve static files. A `staticFiles` block in the API definition specifies the path from which static files are served:
+
+```kotlin
+api(MyComponentsProvider::class) {
+    staticFiles {
+        path = "/public"
+    }
+}
+```
+
+Any requests to the API starting `/public` will be handled by serving a static file from an S3 bucket. For example, a request to `/public/foo.html` will return the file `foo.html` from the S3 bucket and `/public/bar/baz.html` will return the file `bar/baz.html` from the bucket.
+
+Static files should be created in the directory `src/main/resources/static`. Any files in this directory will be uploaded to S3 during deployment. An S3 bucket named `<API name>.static-files` is created as part of the deployment process. A different S3 bucket can be used by specifying the bucket name in the plugin configuration in the `pom.xml` file. The property name is `staticFilesBucket`.
+
+# Index Files
+
+An index file can be specified in the `staticFiles` block:
+
+```kotlin
+api(MyComponentsProvider::class) {
+    staticFiles {
+        path = "/public"
+        indexFile = "index.html"
+    }
+}
+```
+
+The index file is returned for requests to the static files endpoint that don't specify any file. For example a request to `/public` or `/public/` on the API above will return the contents of the file `index.html`
