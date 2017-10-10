@@ -42,9 +42,17 @@ The configuration property `role` is optional. It specifies the ARN (AWS identif
 
 ## stages
 
-The `stages` section defines the stages to which the API is deployed, specifies the stage variables available to the code and controls whether the API is deployed to each stage when it is update.
+The `stages` section controls three things:
 
-The configuration property `deployOnUpdate` controls whether the API is deployed to a stage when it is updated using `mvn deploy`. When an API is deployed for the first time it is deployed to all stages defined in the configuration. When an existing API is redeployed using `mvn deploy`, only the stages where `deployOnUpdate` is true are automatically deployed. Any other stages must be deployed by hand. This allows (for example) the `dev` stage to be updated continuously during development without deploying changes to the `prod` stage until they are fully tested.
+* The stages to which the API is deployed
+* The stage variables available to the code as environment variables
+* Which stages the API is deployed to when it is updated
+
+The configuration property `deployOnUpdate` controls whether the API is deployed to a stage when it is updated using `mvn deploy`. When an API is deployed for the first time it is deployed to all stages defined in the configuration. 
+
+When an existing API is redeployed using `mvn deploy`, only the stages where `deployOnUpdate` is true are automatically deployed. Any other stages must be deployed by hand. 
+
+This allows (for example) the `dev` stage to be updated continuously during development without deploying changes to the `prod` stage until they are fully tested.
 
 # Example Plugin Configuration
 
