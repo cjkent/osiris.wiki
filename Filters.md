@@ -122,14 +122,19 @@ By default, all APIs created with Osiris contain a number of filters that provid
 * Serialising binary data returned into the response body to a Base64 string
 * Setting the default response content type to `application/json`
 
-These filters are not defined in-line in the API definition. They are passed as a default arguments to the `api` function when the API is created. Passing filters to this fuction allows the default filters to be changed or removed if different behaviour is needed.
+These filters are not defined in-line in the API definition. They are specified by assigning a value to the property `globalFilters` when defining the API. Passing filters to this function allows the default filters to be changed or removed if different behaviour is needed.
+
+Note, `globalFilters` can only be set in the outermost block defining the API. It cannot be set in a `path` or `auth` block.
  
 ## Removing the Default Filters
  
-When creating the API, pass the return value of the `noFilters` function to the `api` function:
+When creating the API, assign an empty list to the `globalFilters` property in the API:
  
  ```kotlin
- override val api = api(MyComponents::class, noFilters()) {
+ override val api = api(MyComponents::class) {
+    
+    globalFilters = listOf()
+    
     ...
  }
  ```
@@ -148,12 +153,15 @@ Filters are defined outside an API definition using the function `defineFilter`.
 
 Filters defined using `defineFilter` apply to all endpoints.
 
-The list of the filters should be passed as the second argument to the `api` function when defining the API:
+The list of the filters should be assigned to the `globalFilters` property when defining the API:
 
  ```kotlin
  val MY_STANDARD_FILTERS: List<Filter<MyComponents>> = ... 
  
- override val api = api(MyComponents::class, MY_STANDARD_FILTERS) {
+ override val api = api(MyComponents::class) {
+ 
+    globalFilters = MY_STANDARD_FILTERS
+ 
     ...
  }
  ```
