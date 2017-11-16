@@ -156,11 +156,11 @@ Filters defined using `defineFilter` apply to all endpoints.
 The list of the filters should be assigned to the `globalFilters` property when defining the API:
 
  ```kotlin
- val MY_STANDARD_FILTERS: List<Filter<MyComponents>> = ... 
+ val myStandardFilters: List<Filter<MyComponents>> = ... 
  
  override val api = api(MyComponents::class) {
  
-    globalFilters = MY_STANDARD_FILTERS
+    globalFilters = myStandardFilters
  
     ...
  }

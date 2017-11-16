@@ -25,14 +25,14 @@ Parameters can be looked up using the normal map lookup syntax:
 ```kotlin
 val contentType = req.headers["Content-Type"]
 ```
-This lookup is case-insensitive in accordance with the HTTP spec. If a parameter is not found with the specified name then `null` is returned.
+This lookup is case-insensitive in accordance with the HTTP spec. If a parameter is not found with the specified name then an `IllegalArgumentException` is thrown. This is automatically translated to a response with a status of 400 (bad request).
 
-If a parameter is required it can be looked up using the `Params.required` function:
+If a parameter is optional it can be looked up using the `Params.optional` function:
 
 ```kotlin
-val contentType = req.headers.required("Content-Type")
+val contentType = req.headers.optional("Content-Type")
 ```
-If there is no parameter found with the specified name an `IllegalArgumentException` is thrown. This is automatically translated to a response with a status of 400 (bad request).
+If there is no parameter found with the specified name then `null` is returned.
 
 ## Request Headers
 
