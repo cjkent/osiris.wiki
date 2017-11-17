@@ -52,7 +52,7 @@ This is an example of the plugin configuration created by the archetype:
 <plugin>
     <groupId>io.github.cjkent.osiris</groupId>
     <artifactId>osiris-maven-plugin</artifactId>
-    <version>0.1</version>
+    <version>0.3.0</version>
     <configuration>
         <apiName>example-api</apiName>
         <region>eu-west-1</region>
