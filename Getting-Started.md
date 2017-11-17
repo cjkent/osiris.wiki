@@ -18,7 +18,7 @@ Osiris includes a Maven archetype - a template used to build projects including 
 Execute the following command in a terminal:
 
 ```
-mvn archetype:generate -DarchetypeGroupId=io.github.cjkent.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.2.0
+mvn archetype:generate -DarchetypeGroupId=io.github.cjkent.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.3.0
 ```
 
 You will be prompted four times:
@@ -28,11 +28,11 @@ You will be prompted four times:
 3) Press enter to accept the default suggestion for the package name
 4) Type "y" and press enter to generate the project
 
-The generated project contains a file `ExampleApi.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
+The generated project contains a file `ApiDefinition.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
 
 # Building and Deploying the Example API
 
-Change into the project directory (which has the same name as the `groupId` you entered above) and execute:
+Change into the project directory (which has the same name as the `artifactId` you entered above) and execute:
 
 ```
 mvn deploy
@@ -56,19 +56,13 @@ This builds the project and deploys the API to AWS. You should see output ending
 
 The API is now live at the URL shown in the output, `https://sqonja0nh2.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
 
-Note: If you have multiple AWS profiles in your credentials file you can deploy using a non-default profile if you specify the profile name as a property:
-
-```
-mvn deploy -DawsProfile=myProfileName
-``` 
-
 # Running a Local Server
 
 The API can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
 
 ## Run a Local Server with Maven
 
-Build the project and run the local server:
+Change into the `local-server` directory and run the local server:
 
 ```
 mvn compile exec:exec
@@ -88,6 +82,8 @@ Create a `main` method and call the function `runLocalServer` from the package `
 
 ```kotlin
 fun main(args: Array<String>) {
-    runLocalServer(MyComponentsImpl::class, MyApiDefinition::class)
+    val api = ...
+    val components = ...
+    runLocalServer(api, components)
 }
 ```
