@@ -32,7 +32,7 @@ If a parameter is optional it can be looked up using the `Params.optional` funct
 ```kotlin
 val contentType = req.headers.optional("Content-Type")
 ```
-If there is no parameter found with the specified name then `null` is returned.
+If there is no parameter found with the specified then `null` is returned. 
 
 ## Request Headers
 
