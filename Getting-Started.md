@@ -62,10 +62,16 @@ The API can also be run in a local server using Maven or in an IDE for debugging
 
 ## Run a Local Server with Maven
 
+Build and install the project:
+
+```
+mvn install
+```
+
 Change into the `local-server` directory and run the local server:
 
 ```
-mvn compile exec:exec
+mvn exec:exec
 ```
 
 You should see a message similar to:
