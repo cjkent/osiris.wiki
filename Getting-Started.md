@@ -96,12 +96,4 @@ Navigate to `http://localhost:8080/helloworld` in a browser and should should se
 
 ## Run a Local Server in an IDE
 
-Create a `main` method and call the function `runLocalServer` from the package `io.github.cjkent.osiris.localserver`
-
-```kotlin
-fun main(args: Array<String>) {
-    val api = ...
-    val components = ...
-    runLocalServer(api, components)
-}
-```
+Run the `main` function in `Main.kt` in the `local-server` module.
