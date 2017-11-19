@@ -28,7 +28,19 @@ You will be prompted four times:
 3) Press enter to accept the default suggestion for the package name
 4) Type "y" and press enter to generate the project
 
-The generated project contains a file `ApiDefinition.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
+The generated project contains two modules: `core` and `local-server`.
+
+## The `core` Module
+
+The `core` module contains the code that is deployed to AWS. It contains a file `ApiDefinition.kt` that defines an example API. This API demonstrates many of the features of Osiris and is a useful place to start when learning how to use it.
+
+All dependencies of the `core` module are included in the jar that is uploaded to AWS.
+
+## The `local-server` Module
+
+The `local-server` module contains the code and dependencies needed to run the application on a local machine. In contains a file `Main.kt` with a `main` function that starts a local [[Jetty|https://www.eclipse.org/jetty/]] server that serves the application.
+
+The local server code is in a separate module to avoid uploading Jetty and all its dependencies to AWS.
 
 # Building and Deploying the Example API
 
