@@ -72,6 +72,10 @@ The API is now live at the URL shown in the output, `https://sqonja0nh2.execute-
 
 The API can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
 
+## Run a Local Server in an IDE
+
+Run the `main` function in `Main.kt` in the `local-server` module.
+
 ## Run a Local Server with Maven
 
 Build and install the project:
@@ -93,7 +97,3 @@ You should see a message similar to:
 ```
 
 Navigate to `http://localhost:8080/helloworld` in a browser and should should see a JSON message containing "hello, world!".
-
-## Run a Local Server in an IDE
-
-Run the `main` function in `Main.kt` in the `local-server` module.
