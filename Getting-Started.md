@@ -68,6 +68,16 @@ This builds the project and deploys the API to AWS. You should see output ending
 
 The API is now live at the URL shown in the output, `https://sqonja0nh2.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
 
+The deployment process uses AWS CloudFormation to define the resources needed by the API as a single, atomic unit (known as a CloudFormation "stack"). The resources should not be edited or deleted individually using the AWS consoles for the resources (for example the API Gateway console or the Lambda console). This will confuse CloudFormation and cause subsequent updates to fail.
+
+## Updating the Application
+
+When any of the code has changed, simple run `mvn deploy` again and the changes will be deployed.
+
+## Deleting the Application
+
+The application can be deleted in a single operation via the CloudFormation console. Delete the stack whose name is the same as the `artifactId` of the project.
+
 # Running a Local Server
 
 The API can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
