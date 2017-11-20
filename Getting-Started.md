@@ -72,11 +72,11 @@ The deployment process uses AWS CloudFormation to define the resources needed by
 
 ## Updating the Application
 
-When any of the code has changed, simple run `mvn deploy` again and the changes will be deployed.
+When any of the code has changed, run `mvn deploy` again and the changes will be deployed.
 
 ## Deleting the Application
 
-The application can be deleted in a single operation via the CloudFormation console. Delete the stack whose name is the same as the `artifactId` of the project.
+The whole application can be deleted in a single operation via the CloudFormation console. Delete the stack whose name is the same as the `artifactId` of the project.
 
 # Running a Local Server
 
