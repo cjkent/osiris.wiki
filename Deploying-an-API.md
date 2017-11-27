@@ -28,7 +28,8 @@ apiProperty | The top-level property holding the `Api`, e.g. `com.example.core::
 componentsFunction | The top-level function returning a `ComponentsProvider`, e.g. `com.example.core::components()`
 stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
-role | The AWS role used by the lambda (optional)
+lambdaTimeout | The maximum number of seconds a lambda function is allowed to run. Defaults to 10
+lambdaMemory | The memory allocated to the lambda function in MB. Defaults to 512
 
 ## stages
 
@@ -52,12 +53,13 @@ This is an example of the plugin configuration created by the archetype:
 <plugin>
     <groupId>io.github.cjkent.osiris</groupId>
     <artifactId>osiris-maven-plugin</artifactId>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
     <configuration>
         <apiName>example-api</apiName>
         <region>eu-west-1</region>
         <apiProperty>com.example.core::api</apiProperty>
         <componentsFunction>com.example.core::components()</componentsFunction>
+        <lambdaTimeout>10</lambdaTimeout>
         <stages>
             <dev>
                 <deployOnUpdate>true</deployOnUpdate>
