@@ -15,4 +15,6 @@ val api = api(ComponentsProvider::class) {
 
 An API can be deployed to AWS or run locally with a single Maven command. It can also be run in an IDE with a single method call.
 
+See the [example projects](https://github.com/cjkent/osiris-examples) for examples of how to solve common problems with Osiris.
+
 Note: Osiris should be considered beta quality at the moment. It is a proof-of-concept and should be used with caution. It is probably buggy and it might set your hair on fire.
