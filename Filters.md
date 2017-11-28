@@ -2,7 +2,7 @@ Filters are a way of adding functionality to an API by executing logic before a 
 
 When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler and it can examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
 
-Filters can be applied to all endpoints in an API or they can apply to a subset of endpoints. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
+A filter can be applied to all endpoints in an API or they can apply to a subset of endpoints. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
 
 Filters are used to implement much of the default behaviour of Osiris, including error handling, response body serialisation and setting the default response headers. These filters can be removed and replaced to change the default behaviour. 
 
@@ -17,7 +17,7 @@ This filter definition does not include a path so the filter is applied to all e
 ```kotlin
 filter { req, handler ->
     log.debug("request received: {}", req)
-    val res = handler(this, req)
+    val res = handler(req)
     log.debug("response received: {}", res)
     res
 }
@@ -69,7 +69,7 @@ This filter invokes the handler after adding a custom header to the request:
 ```kotlin
 filter { req, handler ->
     val newReq = req.copy(headers = req.headers + ("Custom-Header" to "foo"))
-    handler(this, newRew)
+    handler(newRew)
 }
 ```
 
@@ -79,7 +79,7 @@ This filter invokes the handler and amends the response before returning it:
 
 ```kotlin
 filter { req, handler ->
-    val res = handler(this, req)
+    val res = handler(req)
     // Change the response body to make it more SHOUTY
     res.copy(body = (res.body as? String)?.toUpperCase())
 }
@@ -92,7 +92,7 @@ If the user isn't authorised to access the resource this filter throws an except
 ```kotlin
 filter { req, handler ->
     if (!isAuthorised(req)) throw ForbiddenException()
-    handler(this, req)
+    handler(req)
 }
 ```
 
@@ -103,7 +103,7 @@ If the user isn't authorised to access the resource this filter returns a respon
 ```kotlin
 filter { req, handler ->
     if (isAuthorised(req)) {
-        handler(this, req)
+        handler(req)
     } else {
         req.responseBuilder()
             .status(403)
