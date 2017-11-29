@@ -10,7 +10,7 @@ api(MyComponentsProvider::class) {
 
 Any requests to the API starting `/public` will be handled by serving a static file from an S3 bucket. For example, a request to `/public/foo.html` will return the file `foo.html` from the S3 bucket and `/public/bar/baz.html` will return the file `bar/baz.html` from the bucket.
 
-Static files should be created in the directory `src/main/resources/static`. Any files in this directory will be uploaded to S3 during deployment. Static files can be uploaded from a different directory by specifying `staticFilesDirectory` in the plugin configuration in `pom.xml`.
+Static files should be created in the directory `src/main/static`. Any files in this directory will be uploaded to S3 during deployment. Static files can be uploaded from a different directory by specifying `staticFilesDirectory` in the plugin configuration in `pom.xml`.
 
 An S3 bucket named `<api-name>.static-files` is created as part of the deployment process. A different S3 bucket can be used by specifying the bucket name in the plugin configuration in `pom.xml`. The property name is `staticFilesBucket`.
 
