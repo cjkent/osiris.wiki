@@ -1,6 +1,6 @@
 Filters are a way of adding functionality to an API by executing logic before a handler is invoked or after it returns. 
 
-When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler and it can examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
+When a filter is invoked it is passed the request and a handler. The filter can examine and modify the request before invoking the handler. It can also examine and modify the response returned by the handler. A filter can even decide to skip the handler and immediately return a response itself. 
 
 A filter can be applied to all endpoints in an API or they can apply to a subset of endpoints. Filters can be chained together, with each filter invoking the next filter in the chain until the last filter invokes the handler. A filter is unaware of whether it is invoking another filter or the handler.
 
@@ -26,7 +26,6 @@ filter { req, handler ->
 ## Applying a Filter to a Path
 
 This filter is only applied to requests for the endpoint `/foo`:
-
 
 ```kotlin
 filter("/foo") { req, handler ->
@@ -112,6 +111,33 @@ filter { req, handler ->
     }
 }
 ```
+
+# Passing Values to Downstream Filters and Handlers
+
+There are cases where a filter needs to pass a value to other filters or to the handler. For example, a filter might extract the user ID from the authorization token so it can be used in the handler.
+
+This can be done using request attributes. The `Request` class has a field `attributes`, a map whose keys are the attribute names (a string) and whose values are the attribute values (with type `Any`). A request containing an attribute can be created by calling the `withAttribute` function on the request passed to the handler. Note, calling this method does not add the attribute the existing request, it creates a new request copied from the original request, but with the attribute added.
+
+A downstream filter or the handler can retrieve the attribute value using the `Request.attribute()` function or from the `Request.attributes` map.
+
+For example:
+
+```kotlin
+// A filter that extracts the user ID from the auth token
+filter { req, handler ->
+    val authToken = req.headers[HttpHeaders.AUTHORIZATION]
+    val userId = extractUser(authToken)
+    val reqWithUserId = req.withAttribute("userId", userId)
+    handler(reqWithUserId)
+}
+
+// A handler that users the user ID
+get("/foo") { req ->
+    val userId = req.attribute<String>("userId")
+    // Do something with the user ID
+    ...
+}
+```  
 
 # Default Filters
 
