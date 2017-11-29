@@ -116,7 +116,9 @@ filter { req, handler ->
 
 There are cases where a filter needs to pass a value to other filters or to the handler. For example, a filter might extract the user ID from the authorization token so it can be used in the handler.
 
-This can be done using request attributes. The `Request` class has a field `attributes`, a map whose keys are the attribute names (a string) and whose values are the attribute values (with type `Any`). A request containing an attribute can be created by calling the `withAttribute` function on the request passed to the handler. Note, calling this method does not add the attribute the existing request, it creates a new request copied from the original request, but with the attribute added.
+This can be done using request attributes. The `Request` class has a field `attributes`, a map whose keys are the attribute names (a string) and whose values are the attribute values (with type `Any`).
+
+A request containing an attribute can be created by calling the `withAttribute` function on the request passed to the handler. Note, calling this method does not add the attribute the existing request, it creates a new request copied from the original request, but with the attribute added.
 
 A downstream filter or the handler can retrieve the attribute value using the `Request.attribute()` function or from the `Request.attributes` map.
 
