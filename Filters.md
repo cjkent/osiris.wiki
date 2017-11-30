@@ -133,7 +133,7 @@ filter { req, handler ->
     handler(reqWithUserId)
 }
 
-// A handler that users the user ID
+// A handler that uses the user ID
 get("/foo") { req ->
     val userId = req.attribute<String>("userId")
     // Do something with the user ID
