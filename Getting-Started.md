@@ -3,6 +3,7 @@
 1) An AWS account
 1) An AWS user with administrator permissions. See [here](http://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html)
 1) AWS user credentials. See [here](http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/credentials.html#credentials-default)
+1) AWS configuration file specifying the region. See [here](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html)
 1) Software
     1) JDK8
     1) Maven
@@ -18,7 +19,7 @@ Osiris includes a Maven archetype - a template used to build projects including 
 Execute the following command in a terminal:
 
 ```
-mvn archetype:generate -DarchetypeGroupId=io.github.cjkent.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.6.1
+mvn archetype:generate -DarchetypeGroupId=io.github.cjkent.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.7.0
 ```
 
 You will be prompted four times:

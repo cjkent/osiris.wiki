@@ -159,7 +159,7 @@ Note, `globalFilters` can only be set in the outermost block defining the API. I
 When creating the API, assign an empty list to the `globalFilters` property in the API:
  
  ```kotlin
- override val api = api(MyComponents::class) {
+ override val api = api<MyComponents> {
     
     globalFilters = listOf()
     
@@ -186,7 +186,7 @@ The list of the filters should be assigned to the `globalFilters` property when 
  ```kotlin
  val myStandardFilters: List<Filter<MyComponents>> = ... 
  
- override val api = api(MyComponents::class) {
+ override val api = api<MyComponents> {
  
     globalFilters = myStandardFilters
  

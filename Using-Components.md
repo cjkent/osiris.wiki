@@ -20,7 +20,7 @@ class MyComponents(
 
 // Create an API whose handlers can access the 
 // properties of the MyComponents class
-val api = api(MyComponents::class) {
+val api = api<MyComponents> {
 
     get("/orders/{orderId}") { req ->
         val orderId = req.pathParams["orderId"]

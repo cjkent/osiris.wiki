@@ -3,14 +3,14 @@ This page provides a guide to creating an API with Osiris. Many of the features 
 In order to create an API, the minimum you must do is create a top-level property of type `Api`.
 
 ```kotlin
-val api = api(...) {
+val api = api<...> {
     ...
 }
 ```
 
 A `Api` is created by the `api` function in the package `io.github.cjkent.osiris.core`. This provides a DSL for defining the endpoints and the code that runs when they are invoked. The DSL is inspired by Sinatra and the many similar frameworks such as Spark Java and Scalatra.
 
-The first argument to the `api` function is a `KClass` that is a subtype of `ComponentsProvider`. This can be safely ignored for now and is covered in detail in the section on [[components|Using-Components]].
+The type parameter of the `api` function is a subtype of `ComponentsProvider`. This can be safely ignored for now and is covered in detail in the section on [[components|Using-Components]].
 
 The location of the property holding the `Api` must be configured in the Maven plugin so it can generate the code needed to start the application. By default it is a property called `api` in the `core` module generated when the project is created (in the file `ApiDefinition.kt`). The simplest approach is to use this existing property when defining your API and leave the Maven plugin configuration as it is.
 
