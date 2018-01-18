@@ -6,5 +6,6 @@
 * [[Using Components|Using Components]]
 * [[Static Files|Static Files]]
 * [[Error Handling|Error Handling]]
+* [[Authorization|Authorization]]
 * [[Filters|Filters]]
 * [[Deploying an API|Deploying an API]]
