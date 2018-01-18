@@ -2,7 +2,7 @@ API Gateway has three different mechanisms for controlling access to API endpoin
 
 * IAM (AWS Identity and Access Management)
 * Cognito Users Pools
-* Custom Authorizer
+* Custom Authorization
 
 By default, the endpoints in an Osiris application do not require authorization and can be invoked by anyone. If you need to control access to endpoints they should be placed inside an `auth` block in the API definition. Consider this API:
 
