@@ -19,7 +19,7 @@ The location of the property holding the `Api` must be configured in the Maven p
 The simplest possible endpoint looks something like this:
 
 ```kotlin
-val api = api(ComponentsProvider::class) {
+val api = api<ComponentsProvider> {
     get("/helloworld") { req ->
         "hello, world!"
     }
