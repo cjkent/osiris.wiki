@@ -85,7 +85,7 @@ If the custom authorization lambda is created outside the Osiris project then it
 
 ```kotlin
 val config = ApplicationConfig(
-    authConfig = AuthConfig.Custom("arn:aws:TODO:lambdaARN")
+    authConfig = AuthConfig.Custom("arn:aws:lambda:eu-west-1:43218765:function:foo")
     ...
 )
 ```
@@ -93,6 +93,6 @@ val config = ApplicationConfig(
 The `custom-auth2` module in the [Osiris Examples](https://github.com/cjkent/osiris-examples/tree/master/custom-auth) project demonstrates how to do this.
 
 # Writing a Custom Auth Lambda Function
-See the [AWS documentation](TODO link to the docs on writing a custom auth lambda) for the details of how to create a custom authorization lambda.
+See the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html#api-gateway-custom-authorizer-lambda-function-create) for the details of how to create a custom authorization lambda.
 
-Note: API Gateway support two different types of custom authorization, `TOKEN` and `REQUEST`. Currently only `TOKEN` is supported. See [this issue](TODO link to issue) for details of support for `REQUEST` custom authorization.
+Note: API Gateway support two different types of custom authorization, `TOKEN` and `REQUEST`. Currently only `TOKEN` is supported. See [this issue](https://github.com/cjkent/osiris/issues/58) for details of support for `REQUEST` custom authorization.
