@@ -6,6 +6,7 @@
 * [[Using Components|Using Components]]
 * [[Static Files|Static Files]]
 * [[Error Handling|Error Handling]]
-* [[Authorization|Authorization]]
 * [[Filters|Filters]]
+* [[Creating AWS Resources|Creating AWS Resources]]
+* [[Authorization|Authorization]]
 * [[Deploying an API|Deploying an API]]
