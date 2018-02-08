@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * [[Getting Started|Getting Started]]
 * [[Creating an API|Creating an API]]
+* [[Deploying an API|Deploying an API]]
 * [[Handling Requests|Handling Requests]]
 * [[Returning Responses|Returning Responses]]
 * [[Using Components|Using Components]]
@@ -9,4 +10,3 @@
 * [[Filters|Filters]]
 * [[Creating AWS Resources|Creating AWS Resources]]
 * [[Authorization|Authorization]]
-* [[Deploying an API|Deploying an API]]
