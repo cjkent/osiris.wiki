@@ -1,6 +1,6 @@
 A basic application built with Osiris defines a REST API and the code to handle requests to the API endpoints. This might be sufficient for the simplest applications, but most real-world web applications will require other components. A common example would be a database, but it could include any AWS service.
 
-Osiris does not provide tools to create other AWS resources; instead, it integrates with CloudFormation, the AWS service that allows the full range of AWS resources to be defined in configuration files. More information about CloudFormation can be found in the [official documentation](https://aws.amazon.com/cloudformation/).
+Osiris does not provide tools to create other AWS resources; instead, it integrates with [CloudFormation](https://aws.amazon.com/cloudformation/), the AWS service that allows the full range of AWS resources to be defined in configuration files. More information about CloudFormation can be found in the [official documentation](https://aws.amazon.com/documentation/cloudformation/).
 
 Resources can be defined in standard CloudFormation files and used from the code in the API definition. These resources are automatically deployed by the Osiris build. The user-defined resources and the resources defined by Osiris are deployed as a single unit, known as a CloudFormation "stack". This allows all the AWS resources associated with an application to be managed as a single, atomic unit.
 
