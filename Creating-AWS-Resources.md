@@ -1,4 +1,4 @@
-A basic application built with Osiris defines a REST API and the code to handle requests to the API endpoints. This might be sufficient for the simplest applications, but most real-world web applications will require other components. In many cases this will be a data store, but it could include any of the AWS services.
+A basic application built with Osiris defines a REST API and the code to handle requests to the API endpoints. This might be sufficient for the simplest applications, but most real-world web applications will require other components. A common example would be a database, but it could include any AWS service.
 
 Osiris does not provide tools to create other AWS resources; instead, it integrates with CloudFormation, the AWS service that allows the full range of AWS resources to be defined in configuration files. More information about CloudFormation can be found in the [official documentation](https://aws.amazon.com/cloudformation/).
 
