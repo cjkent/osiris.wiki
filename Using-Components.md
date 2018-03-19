@@ -4,9 +4,9 @@ An `Api` is created in two different places. An `Api` instance is used when the 
 
 If the components were top-level properties in the API definition package then components such as database connections and message publishers would be created when running a Maven deployment from your development machine.
 
-# Using a `ComponentsProvider`
-
-The solution to this problem is provided by the `ComponentsProvider` interface. When defining an API using the `api` function, the caller must provide a `KClass` object representing a subtype of `ComponentsProvider`. At runtime an instance of this class is created and its properties (the components) are available in the handlers. But at deployment time no instance is required as the handlers are not executed.
+Using a `ComponentsProvider`
+============================
+The solution to this problem is provided by the `ComponentsProvider` interface. When defining an API using the `api` function, the caller must provide type parameter representing a subtype of `ComponentsProvider`. At runtime an instance of this class is created and its properties (the components) are available in the handlers. But at deployment time no instance is required as the handlers are not executed.
 
 This is best demonstrated with an example:
 
@@ -39,8 +39,10 @@ val api = api<MyComponents> {
 ```
 In technical terms, the components provider is the implicit receiver of the lambda expression that defines a handler.
 
-# Creating Components
+Creating Components
+===================
+The components provider must be created by a public top-level function taking no arguments. this function must be called `createComponents()` and must be in the `core` package. A function is generated when the project is created (in the file `ApiDefinition.kt`). This function should be modified to return your `ComponentsProvider`.
+ 
+The `createComponents()` function is invoked when the application is started. The object it returns is passed to the handlers when they are executed. 
 
-The components provider must be created by a public top-level function taking no arguments. This is invoked when the application is started and the returned object is passed to the handlers when they are executed. The components should normally be created when the function is invoked. They should not be created eagerly (for example in top-level properties) and just returned from the function. This would mean they would be created on the build machine during deployment.
-
-The location of the function must be configured in the Maven plugin so it can generate the code to start the application. By default it is a function called `components()` in the `core` package generated when the project is created (in the file `ApiDefinition.kt`). The simplest approach is to modify this function to return your `ComponentsProvider` and leave the configuration as it is.
+The components should be created when the `createComponents()` is invoked. The components should not be created eagerly (for example in top-level properties) and just returned from the `createComponents()`. This would mean the components would be created on the build machine during deployment.

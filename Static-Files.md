@@ -2,6 +2,7 @@ Osiris can be configured to serve static files. A `staticFiles` block in the API
 
 ```kotlin
 api<MyComponentsProvider> {
+
     staticFiles {
         path = "/public"
     }

@@ -16,8 +16,8 @@ This code block is referred to as the "handler". A handler block has a single pa
 * Query string parameters
 * The request body (for POST and PUT requests)
 
-# Request Parameters
-
+Request Parameters
+==================
 A request contains three types of parameters - headers, path parameters and query string parameters. These are all instances of the `Params` class which is a wrapper around a `Map<String, String>` that provides some convenience functions.
 
 Parameters can be looked up using the normal map lookup syntax:
@@ -34,12 +34,12 @@ val contentType = req.headers.optional("Content-Type")
 ```
 If there is no parameter found with the specified then `null` is returned. 
 
-## Request Headers
-
+Request Headers
+---------------
 Request headers are available via the property `Request.headers`.
 
-## Path Parameters
-
+Path Parameters
+---------------
 Route definitions can include variable segments - sections of the route that match any value and whose value is available to the handler. These are available via the property `Request.pathParams`. For example, consider the route:
 
 ```
@@ -59,8 +59,8 @@ get("/customers/{customerId}/orders/{orderId}") { req ->
     ...
 }
 ```
-## Query String Parameters
-
+Query String Parameters
+-----------------------
 GET requests can contain query string parameters - name / value pairs appended to the request path. 
 These are available via the property `Request.queryParams`. The path
 
@@ -76,13 +76,15 @@ get("/foo") { req ->
     ...
 }
 ```
-# Request Body
-
-Requests with a method of POST or PUT normally contain a body containing data, for example a JSON object or an XML document. This is available via the property `Request.body`.
-
-The body provided by API Gateway is a string. API Gateway also includes a flag indicating whether the body contains Base64 encoded binary data. The type of `Request.body` is `Any?`, i.e. it can be any type and may be `null`. In practice, it will be:
+Request Body
+============
+Requests with a method of POST or PUT normally contain a body containing data, for example a JSON object or an image. This is available via the property `Request.body`. The type of `Request.body` is `Any?`, i.e. it can be any type and may be `null`. In practice, it will be:
 
 * `null` - if the request did not include a body
-* `String` - if the request included a body that is not Base64 encoded
-* `Base64String` - if the request included a body containing binary data encoded as a Base64 string
+* `String` - if the request included a body that is not binary data
+* `ByteArray` - if the request included a body containing binary data
 * Something else - if a [[filter|Filters]] has decoded the body into an object
+
+Binary MIME Types
+-----------------
+If you want to pass binary data to your endpoints in you must tell API Gateway which MIME types should be treated as binary. This is done using the `binaryMimeTypes` property of the `ApplicationConfig`. See [here](Deploying-an-API.md#Application-Configuration) for details.
