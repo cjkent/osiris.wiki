@@ -193,8 +193,3 @@ The list of the filters should be assigned to the `globalFilters` property when 
     ...
  }
  ```
-
-TODO
-* examples? 
-    * API using just XML
-    * (de)serialising request / response payload according to content type / accept headers
