@@ -2,6 +2,7 @@
 * [[Getting Started|Getting Started]]
 * [[Creating an API|Creating an API]]
 * [[Deploying an API|Deploying an API]]
+* [[Deploying to Multiple Environments|Deploying to Multiple Environments]]
 * [[Handling Requests|Handling Requests]]
 * [[Returning Responses|Returning Responses]]
 * [[Using Components|Using Components]]

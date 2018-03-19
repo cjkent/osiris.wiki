@@ -1,6 +1,6 @@
 APIs defined with Osiris are deployed to AWS using a Maven plugin. The plugin is named `osiris-maven-plugin`. The easiest way to set up Maven is to use the Osiris archetype when creating the project. 
 
-The project created by the archetype contains a `pom.xml` file with configuration for the Osiris plugin, as well as an example API definition that can be immediately deployed to AWS and demonstrates a lot of the features of Osiris. See [[getting started|Getting Started]] for more details.
+The project created by the archetype contains a `pom.xml` file with configuration for the Osiris plugin, as well as an example API definition that can be immediately deployed to AWS and demonstrates the basic use of Osiris. See [[getting started|Getting Started]] for more details.
 
 The generated project also contains the configuration that defines how the application will be deployed to AWS. It is a public property named `config` in the file `Config.kt` in the `core` module.
 
@@ -27,10 +27,16 @@ The application configuration contains a number of properties used when deployin
 Property | Description
 ---|---
 applicationName | The name of the application. Used to name the CloudFormation stack and other AWS resources
+applicationDescription | A brief description of the application
 stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
 lambdaTimeout | The maximum number of seconds a lambda function is allowed to run. Defaults to 10
-lambdaMemory | The memory allocated to the lambda function in MB. Defaults to 512
+lambdaMemorySizeMb | The memory allocated to the lambda function in MB. Defaults to 512
+authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
+staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
+codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
+bucketPrefix | Prefix used for bucket names to ensure they are unique. S3 buckets must be unique across all accounts within a region. This prefix can be used to prevent bucket name clashes by (for example) prepending the company name to the buckets that are created by Osiris. Optional
+binaryMimeTypes | The MIME types that should be treated as binary by API Gateway. Optional
 
 ## stages
 
