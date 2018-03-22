@@ -12,6 +12,34 @@ Each stage can define can define its own set of environment variables, known as 
 
 In Osiris, stages are defined in the `ApplicationConfig`. There must be a property called `config` in the `core` module that defines the configuration. `ApplicationConfig` has a property called `stages` containing a list of `Stage` instances. There must be at least one stage. The configuration generated when an empty project is created contains two stages, "dev" and "prod".
 
+```kotlin
+val config = ApplicationConfig(
+    applicationName = "my-app",
+    lambdaMemorySizeMb = 512,
+    lambdaTimeout = Duration.ofSeconds(10),
+    stages = listOf(
+        Stage(
+            name = "dev",
+            description = "Development stage",
+            deployOnUpdate = true,
+            variables = mapOf(
+                "VAR1" to "devValue1",
+                "VAR2" to "devValue2"
+            )
+        ),
+        Stage(
+            name = "prod",
+            description = "Production stage",
+            deployOnUpdate = false,
+            variables = mapOf(
+                "VAR1" to "prodValue1",
+                "VAR2" to "prodValue2"
+            )
+        )
+    )
+)
+```
+
 Each stage contains a stage name, description, a map of stage variables (possibly empty) and a flag called `deployOnUpdate`. See below for details of `deployOnUpdate`.
 
 A disadvantage of this approach is that the same lambda function potentially runs in every stage at some point in its lifetime. This means it must have sufficient permissions to access the resources belonging to each environment, for example database tables. This means that a coding error in the development environment has the potential to affect production resources.
@@ -68,7 +96,7 @@ Maven profiles can be defined that set the property with the name of the environ
 </profiles>
 ```
 
-This will use the Maven profile named "development" and deploy to an environment named "dev"
+This command will use the Maven profile named "development" and deploy to an environment named "dev"
 
 ```
 mvn deploy -P development
