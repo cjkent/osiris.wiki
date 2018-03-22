@@ -10,6 +10,8 @@ A "stage" in API Gateway is a deployed snapshot of an API. It is common practice
 
 Each stage can define can define its own set of environment variables, known as stage variables. The stage name and stage variables are passed to the lambda in the request. This allows the same lambda code to use different resources in each stage. For example, the name of the database tables or messaging topics could be provided using stage variables.
 
+The stage name and variables are in the `Request` passed to the handler. They can be accessed using the extension properties `stageName` and `stageVariables` defined in the AWS module.
+
 In Osiris, stages are defined in the `ApplicationConfig`. There must be a property called `config` in the `core` module that defines the configuration. `ApplicationConfig` has a property called `stages` containing a list of `Stage` instances. There must be at least one stage. The configuration generated when an empty project is created contains two stages, "dev" and "prod".
 
 ```kotlin
