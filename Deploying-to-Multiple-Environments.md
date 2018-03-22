@@ -14,17 +14,37 @@ In Osiris, stages are defined in the `ApplicationConfig`. There must be a proper
 
 Each stage contains a stage name, description, a map of stage variables (possibly empty) and a flag called `deployOnUpdate`. See below for details of `deployOnUpdate`.
 
+A disadvantage of this approach is that the same lambda function potentially runs in every stage at some point in its lifetime. This means it must have sufficient permissions to access the resources belonging to each environment, for example database tables. This means that a coding error in the development environment has the potential to affect production resources.
+
 Deploying Stages
 ----------------
 When an Osiris application is deployed to AWS for the first time, all stages are deployed. This is required by API Gateway; it is not possible to have a stage that doesn't point to a working API.
 
 The `deployOnUpdate` flag controls whether a stage is deployed when the application is deployed again. For development stages this is probably what you want. Whenever you run `mvn deploy` the changes will immediately be available in the development API. For production stages it is likely that `deployOnUpdate` should be `false`. Normally the changes would be tested in the other environments before being manually deployed to production.
 
-TODO permissions - same lambda accessing resources in multiple stages so not terribly safe
-
 Multiple Applications, One Account
 ==================================
+Deploying a copy of the application for each environment has the advantage of keeping each environment completely separate. The development code can be granted permission to access the development resources and nothing else, reducing the chances of a coding or configuration error affecting the production environment.
 
+The Osiris Maven plugin has a parameter `environmentName`. If this is set then the environment name is used to generate the name of the CloudFormation stack and the S3 buckets. For example, for an application named `my-app` with an environment name of `dev`, the CloudFormation stack would be named `my-app-dev` and the S3 buckets would be named `my-app.static-files.dev` and `my-app.code.dev`. This means that there will be a different, independent set of resources for each environment.
+
+The environment name can be set in the pom file using Maven profiles or it can be specified on the command line when deploying using the property name `osiris.environmentName`. For example:
+
+```
+mvn deploy -Dosiris.environmentName=dev
+```
+
+This would deploy the application to the "dev" environment.
+
+TODO example using profiles and plugin configuration block
+TODO example using profiles and a property
+```
+<profile>
+    <id>dev<id>
+    
+```
+
+TODO env name is available in templates and as env var in code
 
 Multiple Applications, Multiple Accounts
 ========================================
