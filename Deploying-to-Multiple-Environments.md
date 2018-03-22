@@ -22,13 +22,22 @@ When an Osiris application is deployed to AWS for the first time, all stages are
 
 The `deployOnUpdate` flag controls whether a stage is deployed when the application is deployed again. For development stages this is probably what you want. Whenever you run `mvn deploy` the changes will immediately be available in the development API. For production stages it is likely that `deployOnUpdate` should be `false`. Normally the changes would be tested in the other environments before being manually deployed to production.
 
-Multiple Applications, One Account
-==================================
-Deploying a copy of the application for each environment has the advantage of keeping each environment completely separate. The development code can be granted permission to access the development resources and nothing else, reducing the chances of a coding or configuration error affecting the production environment.
-
+Multiple Applications
+=====================
 The Osiris Maven plugin has a parameter `environmentName`. If this is set then the environment name is used to generate the name of the CloudFormation stack and the S3 buckets. For example, for an application named `my-app` with an environment name of `dev`, the CloudFormation stack would be named `my-app-dev` and the S3 buckets would be named `my-app.static-files.dev` and `my-app.code.dev`. This means that there will be a different, independent set of resources for each environment.
 
-The environment name can be set in the pom file using Maven profiles or it can be specified on the command line when deploying using the property name `osiris.environmentName`. For example:
+The environment name is available in the CloudFormation templates as `${environmentName}`. This allows you to include the environment name in database tables, messaging topics, security policies and anything else defined in the CloudFormation template.
+
+The environment name is also available to the code in an environment variable called `ENVIRONMENT_NAME`.
+
+Multiple Applications, One Account
+----------------------------------
+Deploying a copy of the application for each environment has the advantage of keeping each environment completely separate. The development code can be granted permission to access the development resources and nothing else, reducing the chances of a coding or configuration error affecting the production environment.
+
+The environment name can be set in the pom file using Maven profiles or it can be specified on the command line when deploying.
+
+### Maven Property
+The environment name can be specified on the command line using the property `osiris.environmentName`. For example:
 
 ```
 mvn deploy -Dosiris.environmentName=dev
@@ -36,15 +45,46 @@ mvn deploy -Dosiris.environmentName=dev
 
 This would deploy the application to the "dev" environment.
 
-TODO example using profiles and plugin configuration block
-TODO example using profiles and a property
-```
-<profile>
-    <id>dev<id>
-    
+### Maven Profiles
+Maven profiles can be defined that set the property with the name of the environment:
+
+```xml
+<profiles>
+    <profile>
+        <id>development</id>
+        <activation>
+            <activeByDefault>true</activeByDefault>
+        </activation>
+        <properties>
+            <osiris.environmentName>dev</osiris.environmentName>
+        </properties>
+    </profile>
+    <profile>
+        <id>production</id>
+        <properties>
+            <osiris.environmentName>prod</osiris.environmentName>
+        </properties>
+    </profile>
+</profiles>
 ```
 
-TODO env name is available in templates and as env var in code
+This will use the Maven profile named "development" and deploy to an environment named "dev"
+
+```
+mvn deploy -P development
+```
+
+This will use the Maven profile named "production" and deploy to an environment named "prod"
+
+```
+mvn deploy -P production
+```
+
+The "development" profile is active by default, so this will also deploy to "dev":
+
+```
+mvn deploy
+```
 
 Multiple Applications, Multiple Accounts
 ========================================
