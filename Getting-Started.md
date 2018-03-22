@@ -104,7 +104,7 @@ mvn exec:exec
 You should see a message similar to:
 
 ```
-22:13:07.338 INFO  [main] i.g.cjkent.osiris.localserver - Server started at http://localhost:8080/
+22:13:07.338 INFO  [main] ws.osiris.localserver - Server started at http://localhost:8080/
 ```
 
 Navigate to `http://localhost:8080/helloworld` in a browser and should should see a JSON message containing "hello, world!".
