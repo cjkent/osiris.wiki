@@ -88,3 +88,53 @@ mvn deploy
 
 Multiple Applications, Multiple Accounts
 ========================================
+Deploying separate copies of the application to different accounts is the safest way to manage multiple environments. With this setup it is very unlikely that an error in code, configuration or in the AWS console in one environment would affect another environment.
+
+When deploying to an environment with this setup it is necessary to set both the environment name and the matching AWS account. It is possible to do this using Maven properties for the environment and system properties for the AWS account (using `AWS_PROFILE`). However this is potentially error-prone and it would be easy to accidentally deploy the development resources to the production account or vice versa.
+
+A better way to manage these parameters is using Maven profiles. Osiris provides properties for both of them:
+
+  * `osiris.environmentName`
+  * `osiris.awsProfile`
+
+Maven profiles can be defined that set properties for each environment. This example assumes profiles in `~/.aws/credentials` named `dev-acct` and `prod-acct`:
+
+```xml
+<profiles>
+    <profile>
+        <id>development</id>
+        <activation>
+            <activeByDefault>true</activeByDefault>
+        </activation>
+        <properties>
+            <osiris.environmentName>dev</osiris.environmentName>
+            <osiris.awsProfile>dev-account</osiris.awsProfile>
+        </properties>
+    </profile>
+    <profile>
+        <id>production</id>
+        <properties>
+            <osiris.environmentName>prod</osiris.environmentName>
+            <osiris.awsProfile>prod-account</osiris.awsProfile>
+        </properties>
+    </profile>
+</profiles>
+```
+
+This command will use the Maven profile named "development" and deploy to an environment named "dev"
+
+```
+mvn deploy -P development
+```
+
+This will use the Maven profile named "production" and deploy to an environment named "prod"
+
+```
+mvn deploy -P production
+```
+
+The "development" profile is active by default, so this will also deploy to "dev":
+
+```
+mvn deploy
+```
