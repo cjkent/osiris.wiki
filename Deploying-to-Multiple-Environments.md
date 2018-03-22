@@ -104,16 +104,16 @@ This command will use the Maven profile named "development" and deploy to an env
 mvn deploy -P development
 ```
 
-This will use the Maven profile named "production" and deploy to an environment named "prod"
-
-```
-mvn deploy -P production
-```
-
 The "development" profile is active by default, so this will also deploy to "dev":
 
 ```
 mvn deploy
+```
+
+This will use the Maven profile named "production" and deploy to an environment named "prod"
+
+```
+mvn deploy -P production
 ```
 
 Multiple Applications, Multiple Accounts
@@ -157,14 +157,14 @@ This command will use the Maven profile named "development" and deploy to an env
 mvn deploy -P development
 ```
 
-This will use the Maven profile named "production" and deploy to an environment named "prod"
-
-```
-mvn deploy -P production
-```
-
 The "development" profile is active by default, so this will also deploy to "dev":
 
 ```
 mvn deploy
+```
+
+This will use the Maven profile named "production" and deploy to an environment named "prod"
+
+```
+mvn deploy -P production
 ```
