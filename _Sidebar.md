@@ -12,4 +12,4 @@
 * [[Error Handling|Error Handling]]
 * [[Filters|Filters]]
 * [[Creating AWS Resources|Creating AWS Resources]]
-* [[Authorisation|Authorisation]]
+* [[Authorization|Authorization]]
