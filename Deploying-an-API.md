@@ -32,7 +32,7 @@ stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
 lambdaTimeout | The maximum number of seconds a lambda function is allowed to run. Defaults to 10
 lambdaMemorySizeMb | The memory allocated to the lambda function in MB. Defaults to 512
-authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
+authConfig | Configuration of any external authorisation mechanism. See [here](Authorisation.md) for details. Optional
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
 bucketPrefix | Prefix used for bucket names to ensure they are unique. S3 buckets must be unique across all accounts within a region. This prefix can be used to prevent bucket name clashes by (for example) prepending the company name to the buckets that are created by Osiris. Optional
