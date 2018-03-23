@@ -31,7 +31,7 @@ The local server code is in a separate module to avoid uploading Jetty and all i
 
 Building and Deploying the Project
 ==================================
-Before deploying the project, ensure your AWS credentials are configured and the necessary environment variables are set. See [[here|Getting-Started#Requirements]] for details.
+Before deploying the project, ensure your AWS credentials are configured and the necessary environment variables are set. See [[here|Getting-Started#requirements]] for details.
 
 Change into the project directory (which has the same name as the `artifactId` you entered above) and execute:
 
