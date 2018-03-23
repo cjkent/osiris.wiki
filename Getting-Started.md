@@ -29,7 +29,7 @@ Osiris includes two Gradle plugins. The first plugin is used to generate the pro
 
 Example Projects
 ================
-There is a GitHub repository named [osiris-examples](https://github.com/cjkent/osiris-examples) containing multiple projects built with Osiris. Each project shows how to do a common task with Osiris. The examples include:
+The [Osiris Examples](https://github.com/cjkent/osiris-examples) project contains a few simple applications built with Osiris that demonstrate how to accomplish common tasks. The examples include:
 
   * Creating and using a DynamoDB database
   * Authorisation
