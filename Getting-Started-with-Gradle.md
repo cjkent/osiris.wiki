@@ -14,7 +14,7 @@ Changes into the directory:
 cd my-app
 ```
 
-Download the file [`generateProject.gralde`](https://raw.githubusercontent.com/cjkent/osiris/v0.9.0/gradle-plugin/src/main/gradle/generateProject.gradle) and copy it into the directory. 
+Download the file [`generateProject.gradle`](https://raw.githubusercontent.com/cjkent/osiris/v0.9.0/gradle-plugin/src/main/gradle/generateProject.gradle) and copy it into the directory. 
 
 If you have `curl` installed you can download it with this command:
 
