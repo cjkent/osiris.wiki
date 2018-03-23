@@ -69,7 +69,7 @@ The whole application can be deleted in a single operation via the CloudFormatio
 
 Running a Local Server
 ======================
-The API can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
+The application can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
 
 Run a Local Server in an IDE
 ----------------------------

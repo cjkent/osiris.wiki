@@ -8,7 +8,7 @@ To create a project, open a terminal and create a new directory for the project:
 mkdir my-app
 ```
 
-Changes into the directory:
+Change into the directory:
 
 ```
 cd my-app
@@ -72,9 +72,12 @@ The whole application can be deleted in a single operation via the CloudFormatio
 
 Running a Local Server
 ======================
-The API can also be run in a local server using Maven or in an IDE for debugging. The local server is only intended for development and testing as it has no support for authentication and authorisation.
+The application can also be run in a local server. It can be run in an IDE for debugging or using Gradle. The local server is only intended for development and testing as it has no support for authentication and authorisation.
 
 Run a Local Server in an IDE
 ----------------------------
 Run the `main` function in `Main.kt` in the `local-server` module.
 
+Run a Local Server using Gradle
+-------------------------------
+TODO
