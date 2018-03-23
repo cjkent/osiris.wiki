@@ -28,6 +28,8 @@ Run Gradle to create the project. You must specify the root package of the proje
 gradle -b generateProject.gradle -Ppackage=com.example.app
 ```
 
+After creating the project you can delete `generateProject.gradle`.
+
 The generated project contains two modules: `core` and `local-server`.
 
 The `core` Module
