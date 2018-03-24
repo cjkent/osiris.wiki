@@ -65,7 +65,15 @@ BUILD SUCCESSFUL in 52s
 8 actionable tasks: 7 executed, 1 up-to-date
 ```
 
-The REST API is now live at the URL shown in the output, `https://lk9fp61wc8§.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
+The REST API is now live at the URL shown in the output, `https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. 
+
+Paste this into a browser, replacing `lk9fp61wc8` with the value from your terminal, and press enter. 
+
+```
+https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/dev/helloworld
+```
+
+You should see some JSON containing "hello, world!" in the browser.
 
 The deployment process uses AWS CloudFormation to define the resources needed by the API as a single, atomic unit (known as a CloudFormation "stack"). The resources should not be edited or deleted individually using the AWS consoles for the resources (for example the API Gateway console or the Lambda console). This will confuse CloudFormation and cause subsequent updates to fail.
 

@@ -42,20 +42,34 @@ mvn deploy
 This builds the project and deploys the application to AWS. You should see output ending with something like this:
 
 ```
-[INFO] Creating Lambda function 'example-api'
-[INFO] Creating REST API 'example-api'
-[INFO] Deploying REST API 'example-api' to stage 'dev'
-[INFO] API 'example-api' deployed to https://sqonja0nh2.execute-api.eu-west-1.amazonaws.com/dev/
+[INFO] my-app ........................................ SUCCESS [  1.042 s]
+[INFO] my-app-core ................................... SUCCESS [01:03 min]
+[INFO] my-app-local-server ........................... SUCCESS [  1.860 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time: 43.445 s
-[INFO] Finished at: 2017-06-04T19:53:18+01:00
-[INFO] Final Memory: 95M/743M
+[INFO] Total time: 01:06 min
+[INFO] Finished at: 2018-03-24T11:22:49Z
+[INFO] Final Memory: 46M/439M
 [INFO] ------------------------------------------------------------------------
 ```
 
-The REST API is now live at the URL shown in the output, `https://sqonja0nh2.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
+Scroll the terminal up and you should see some lines similar to this:
+
+```
+[INFO] Deployed to stage 'dev' at https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/
+[INFO] Deployed to stage 'prod' at https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/prod/
+```
+
+The REST API is now live at the URL shown in the output, `https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. 
+
+Paste this into a browser, replacing `iogf3pnsmb` with the value from your terminal, and press enter. 
+
+```
+https://iogf3pnsmb§.execute-api.eu-west-1.amazonaws.com/dev/helloworld
+```
+
+You should see some JSON containing "hello, world!" in the browser.
 
 The deployment process uses AWS CloudFormation to define the resources needed by the API as a single, atomic unit (known as a CloudFormation "stack"). The resources should not be edited or deleted individually using the AWS consoles for the resources (for example the API Gateway console or the Lambda console). This will confuse CloudFormation and cause subsequent updates to fail.
 
