@@ -2,7 +2,7 @@ Almost any useful API will need to use external components to do its job, for ex
 
 An `Api` is created in two different places. An `Api` instance is used when the application is running, but an API must also be created when deploying to API Gateway, as the `Api` instance describes the API that is being deployed.
 
-If the components were top-level properties in the API definition package then components such as database connections and message publishers would be created when running a Maven deployment from your development machine.
+If the components were top-level properties in the API definition package then components such as database connections and message publishers would be created when deploying from your development machine.
 
 Using a `ComponentsProvider`
 ============================

@@ -54,7 +54,7 @@ The `deployOnUpdate` flag controls whether a stage is deployed when the applicat
 
 Multiple Applications
 =====================
-The Osiris Maven plugin has a parameter `environmentName`. If this is set then the environment name is used to generate the name of the CloudFormation stack and the S3 buckets. For example, for an application named `my-app` with an environment name of `dev`, the CloudFormation stack would be named `my-app-dev` and the S3 buckets would be named `my-app.static-files.dev` and `my-app.code.dev`. This means that there will be a different, independent set of resources for each environment.
+The Osiris Maven and Gradle plugins have a parameter `environmentName`. If this is set then the environment name is used to generate the name of the CloudFormation stack and the S3 buckets. For example, for an application named `my-app` with an environment name of `dev`, the CloudFormation stack would be named `my-app-dev` and the S3 buckets would be named `my-app.static-files.dev` and `my-app.code.dev`. This means that there will be a different, independent set of resources for each environment.
 
 The environment name is available in the CloudFormation templates as `${environmentName}`. This allows you to include the environment name in database tables, messaging topics, security policies and anything else defined in the CloudFormation template.
 
@@ -64,9 +64,10 @@ Multiple Applications, One Account
 ----------------------------------
 Deploying a copy of the application for each environment has the advantage of keeping each environment completely separate. The development code can be granted permission to access the development resources and nothing else, reducing the chances of a coding or configuration error affecting the production environment.
 
+### Maven
 The environment name can be set in the pom file using Maven profiles or it can be specified on the command line when deploying.
 
-### Maven Property
+#### Using a Property
 The environment name can be specified on the command line using the property `osiris.environmentName`. For example:
 
 ```
@@ -75,7 +76,7 @@ mvn deploy -Dosiris.environmentName=dev
 
 This would deploy the application to the "dev" environment.
 
-### Maven Profiles
+#### Using Profiles
 Maven profiles can be defined that set the property with the name of the environment:
 
 ```xml
@@ -116,18 +117,23 @@ This will use the Maven profile named "production" and deploy to an environment 
 mvn deploy -P production
 ```
 
+### Gradle
+TODO
+
 Multiple Applications, Multiple Accounts
 ========================================
 Deploying separate copies of the application to different accounts is the safest way to manage multiple environments. With this setup it is very unlikely that an error in code, configuration or in the AWS console in one environment would affect another environment.
 
-When deploying to an environment with this setup it is necessary to set both the environment name and the matching AWS account. It is possible to do this using Maven properties for the environment and system properties for the AWS account (using `AWS_PROFILE`). However this is potentially error-prone and it would be easy to accidentally deploy the development resources to the production account or vice versa.
+When deploying to an environment with this setup it is necessary to set both the environment name and the matching AWS account. It is possible to do this using a property for the environment and system properties for the AWS account (using `AWS_PROFILE`). However this is potentially error-prone and it would be easy to accidentally deploy the development resources to the production account or vice versa.
 
-A better way to manage these parameters is using Maven profiles. Osiris provides properties for both of them:
+Maven
+-----
+When using Maven, a better way to manage the environment and AWS profile together is using Maven profiles. Osiris provides properties for both of them:
 
   * `osiris.environmentName`
   * `osiris.awsProfile`
 
-Maven profiles can be defined that set properties for each environment. This example assumes profiles in `~/.aws/credentials` named `dev-acct` and `prod-acct`:
+Maven profiles can be defined that set properties for each environment. This example assumes profiles in `~/.aws/credentials` named `dev-account` and `prod-account`:
 
 ```xml
 <profiles>
@@ -168,3 +174,7 @@ This will use the Maven profile named "production" and deploy to an environment 
 ```
 mvn deploy -P production
 ```
+
+Gradle
+------
+TODO
