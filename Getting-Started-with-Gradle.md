@@ -57,10 +57,15 @@ gradle deploy
 This builds the project and deploys the application to AWS. You should see output ending with something like this:
 
 ```
-TODO
+> Task :gradle-app-core:deploy
+Deployed to stage 'dev' at https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/dev/
+Deployed to stage 'prod' at https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/prod/
+
+BUILD SUCCESSFUL in 52s
+8 actionable tasks: 7 executed, 1 up-to-date
 ```
 
-The REST API is now live at the URL shown in the output, `https://sqonja0nh2.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
+The REST API is now live at the URL shown in the output, `https://lk9fp61wc8§.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. Paste this into a browser, append `helloworld` to the URL and press enter. You should see some JSON containing "hello, world!" in the browser.
 
 The deployment process uses AWS CloudFormation to define the resources needed by the API as a single, atomic unit (known as a CloudFormation "stack"). The resources should not be edited or deleted individually using the AWS consoles for the resources (for example the API Gateway console or the Lambda console). This will confuse CloudFormation and cause subsequent updates to fail.
 
@@ -74,12 +79,6 @@ The whole application can be deleted in a single operation via the CloudFormatio
 
 Running a Local Server
 ======================
-The application can also be run in a local server. It can be run in an IDE for debugging or using Gradle. The local server is only intended for development and testing as it has no support for authentication and authorisation.
+The application can also be run in a local server. Running the local server in an IDE allows easy debugging and a faster development cycle than deploying changes to AWS. The local server is only intended for development and testing as it has no support for authentication and authorisation.
 
-Run a Local Server in an IDE
-----------------------------
-Run the `main` function in `Main.kt` in the `local-server` module.
-
-Run a Local Server using Gradle
--------------------------------
-TODO
+To run the server, run the `main` function in `Main.kt` in the `local-server` module.
