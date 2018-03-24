@@ -67,7 +67,7 @@ BUILD SUCCESSFUL in 52s
 
 The REST API is now live at the URL shown in the output, `https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. 
 
-Paste this into a browser, replacing `lk9fp61wc8` with the value from your terminal, and press enter. 
+Paste this into a browser, replacing `lk9fp61wc8` with the value from your terminal, and press enter:
 
 ```
 https://lk9fp61wc8.execute-api.eu-west-1.amazonaws.com/dev/helloworld

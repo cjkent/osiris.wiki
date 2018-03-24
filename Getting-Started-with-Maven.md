@@ -63,7 +63,7 @@ Scroll the terminal up and you should see some lines similar to this:
 
 The REST API is now live at the URL shown in the output, `https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. 
 
-Paste this into a browser, replacing `iogf3pnsmb` with the value from your terminal, and press enter. 
+Paste this into a browser, replacing `iogf3pnsmb` with the value from your terminal, and press enter:
 
 ```
 https://iogf3pnsmb§.execute-api.eu-west-1.amazonaws.com/dev/helloworld
