@@ -1,6 +1,6 @@
 Creating a Project
 ==================
-Osiris includes two Gradle plugins. The first plugin is only used to generate a new project. The other plugin builds the project artifacts and deploys them to AWS.
+Osiris includes two Gradle plugins. The first plugin is only used to generate a new project. The other plugin builds the project artifacts, generates the configuration files and deploys the application to AWS.
 
 To create a project, open a terminal and create a new directory for the project:
 
