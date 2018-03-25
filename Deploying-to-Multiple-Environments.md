@@ -196,7 +196,9 @@ mvn deploy -P production
 Gradle
 ------
 
-The environment and profile names can be set using a project property. The property can be set when running the build and used in the build script to set `environmentName` and `awsProfile` in the Osiris plugin configuration. In this example a property named `env` is used to choose the environment and profile names. If `env` is not specified the environment name defaults to `dev`. This example assumes profiles in `~/.aws/credentials` named `dev-account` and `prod-account`:
+The environment and profile names can be set using a project property. The property can be set when running the build and used in the build script to set `environmentName` and `awsProfile` in the Osiris plugin configuration. 
+
+In this example a property named `env` is used to choose the environment and profile names. If `env` is not specified the environment name defaults to `dev`. This example assumes profiles in `~/.aws/credentials` named `dev-account` and `prod-account`:
 
 ```groovy
 osiris {
