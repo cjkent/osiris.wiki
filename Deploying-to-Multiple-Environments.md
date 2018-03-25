@@ -118,7 +118,25 @@ mvn deploy -P production
 ```
 
 ### Gradle
-TODO
+The environment name can be set using a project property. The property can be set when running the build and used in the build script to set `environmentName` in the Osiris plugin configuration. In this example a property named `env` is used to set the environment name. If `env` is not specified the environment name defaults to `dev`.
+
+```groovy
+osiris {
+    rootPackage = 'com.example.app'
+
+    if (project.hasProperty('env')) {
+        environmentName = project.env
+    } else {
+        environmentName = 'dev'
+    }
+}
+```
+
+The property is specified on the command line when running the build:
+
+```
+gradle deploy -Penv=prod
+```
 
 Multiple Applications, Multiple Accounts
 ========================================
@@ -177,4 +195,27 @@ mvn deploy -P production
 
 Gradle
 ------
-TODO
+
+The environment and profile names can be set using a project property. The property can be set when running the build and used in the build script to set `environmentName` and `awsProfile` in the Osiris plugin configuration. In this example a property named `env` is used to choose the environment and profile names. If `env` is not specified the environment name defaults to `dev`. This example assumes profiles in `~/.aws/credentials` named `dev-account` and `prod-account`:
+
+```groovy
+osiris {
+    rootPackage = 'com.example.app'
+
+    if (!project.hasProperty('env') || project.env == 'dev') {
+        environmentName = 'dev'
+        awsProfile = 'dev-account'
+    } else if (project.env == 'prod') {
+        environmentName = 'prod'
+        awsProfile = 'prod-account'
+    } else {
+        throw new InvalidUserDataException("Unknown environment ${project.env}")
+    }
+}
+```
+
+The property is specified on the command line when running the build:
+
+```
+gradle deploy -Penv=prod
+```
