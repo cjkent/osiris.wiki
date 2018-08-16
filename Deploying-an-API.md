@@ -39,6 +39,7 @@ stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
 lambdaTimeout | The maximum number of seconds a lambda function is allowed to run. Defaults to 10
 lambdaMemorySizeMb | The memory allocated to the lambda function in MB. Defaults to 512
+lambdaName | The name of the lambda function. Optional. If the name is not specified a name is generated
 authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
