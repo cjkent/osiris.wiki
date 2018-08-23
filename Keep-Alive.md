@@ -28,4 +28,4 @@ Osiris has built-in support for keep-alive. It is disabled by default. To enable
 
 `keepAliveCount` specifies the number of lambda functions that Osiris will keep alive at any time. This should be set to a value higher than the maximum number of concurrent HTTP requests in order to eliminate cold starts.
 
-The `ApplicationConfig` includes two other fields related to keep-alive, `keepAliveInterval` and `keepAliveSleep`. These can be used to tune the keep-alive mechanism but default values normally work nicely.
+The `ApplicationConfig` includes two other fields related to keep-alive, `keepAliveInterval` and `keepAliveSleep`. These can be used to tune the keep-alive mechanism but the default values normally work nicely.
