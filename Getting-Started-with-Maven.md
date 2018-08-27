@@ -5,7 +5,7 @@ Osiris includes a Maven archetype - a template used to generate projects. The ge
 Execute the following command in a terminal:
 
 ```
-mvn archetype:generate -DarchetypeGroupId=ws.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.10.1
+mvn archetype:generate -DarchetypeGroupId=ws.osiris -DarchetypeArtifactId=osiris-archetype -DarchetypeVersion=0.10.2
 ```
 
 You will be prompted four times:
