@@ -56,6 +56,8 @@ Multiple Applications
 =====================
 The Osiris Maven and Gradle plugins have a parameter `environmentName`. If this is set then the environment name is used to generate the name of the CloudFormation stack and the S3 buckets. For example, for an application named `my-app` with an environment name of `dev`, the CloudFormation stack would be named `my-app-dev` and the S3 buckets would be named `my-app.static-files.dev` and `my-app.code.dev`. This means that there will be a different, independent set of resources for each environment.
 
+The name of the CloudFormation stack can be controlled if the generated name is not suitable. It is specified in the Maven or Gradle plugin configuration with a property called `stackName`.
+
 The environment name is available in the CloudFormation templates as `${environmentName}`. This allows you to include the environment name in database tables, messaging topics, security policies and anything else defined in the CloudFormation template.
 
 The environment name is also available to the code in an environment variable called `ENVIRONMENT_NAME`.
