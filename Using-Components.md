@@ -16,7 +16,7 @@ This is best demonstrated with an example:
 interface MyComponents : ComponentsProvider {
     val dataStore: DataStore
     val messagePublisher: MessagePublisher
-)}
+}
 
 // Create an API whose handlers can access the 
 // properties of the MyComponents class
