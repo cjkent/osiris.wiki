@@ -11,12 +11,12 @@ The solution to this problem is provided by the `ComponentsProvider` interface. 
 This is best demonstrated with an example:
 
 ```kotlin
-// Class that implements ComponentsProvider and 
+// Interface that implements ComponentsProvider and 
 // exposes the components used by the handlers
-class MyComponents(
-    val dataStore: DataStore, 
+interface MyComponents : ComponentsProvider {
+    val dataStore: DataStore
     val messagePublisher: MessagePublisher
-) : ComponentsProvider
+)}
 
 // Create an API whose handlers can access the 
 // properties of the MyComponents class
