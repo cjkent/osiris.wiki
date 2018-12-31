@@ -19,7 +19,7 @@ Download the file [`generateProject.gradle`](https://raw.githubusercontent.com/c
 If you have `curl` installed you can download it with this command:
 
 ```
-curl -O https://raw.githubusercontent.com/cjkent/osiris/v0.10.3/gradle-plugin/src/main/gradle/generateProject.gradle
+curl -O https://raw.githubusercontent.com/cjkent/osiris/v0.10.2/gradle-plugin/src/main/gradle/generateProject.gradle
 ```
 
 Run Gradle to create the project. You must specify the root package of the project as an argument. In the following example, replace `com.example.app` with your project package:
