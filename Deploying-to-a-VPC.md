@@ -6,7 +6,7 @@ There are two approaches when using Osiris with a VPC - deploying to an existing
 
 Deploying Osiris to an Existing VPC
 ===================================
-If you need to deploy an Osiris application in an existing VPC (for example your account's default VPC) then the VPC details must be configured in your [application configuration](Deploying-an-API.md#Application-Configuration).
+If you need to deploy an Osiris application in an existing VPC (for example your account's default VPC) then the VPC details must be configured in your [application configuration](Deploying-an-API.md).
 
 The `ApplicationConfig` class has a property `vpcConfig` of type `VpcConfig`. The `VpcConfig` class contains a list of IDs of the VPC subnets in which the lambda should be deployed and the security groups to which it requires access. There must be at least one subnet and one security group.
 
