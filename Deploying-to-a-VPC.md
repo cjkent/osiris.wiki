@@ -6,7 +6,7 @@ There are two approaches when using Osiris with a VPC - deploying to an existing
 
 Deploying Osiris to an Existing VPC
 ===================================
-If you need to deploy an Osiris application in an existing VPC (for example your account's default VPC) then the VPC details must be configured in your [application configuration|Deploying an API#Application Configuration].
+If you need to deploy an Osiris application in an existing VPC (for example your account's default VPC) then the VPC details must be configured in your [[application configuration|Deploying an API#Application Configuration]].
 
 The `ApplicationConfig` class has a property `vpcConfig` of type `VpcConfig`. The `VpcConfig` class contains a list of IDs of the VPC subnets in which the lambda should be deployed and the security groups to which it requires access. There must be at least one subnet and one security group.
 
@@ -34,7 +34,7 @@ TODO
 
 Cold Starts in a VPC
 ====================
-The so-called "cold start problem" is the delay that occurs when a new instance of the lambda function must be created to handle a request. It is described in more detail [here|Keep Alive].
+The so-called "cold start problem" is the delay that occurs when a new instance of the lambda function must be created to handle a request. It is described in more detail [[here|Keep Alive]].
 
 When the lambda is deployed inside a VPC this problem is much worse. This can randomly add a delay of several seconds to the time it takes to handle a request. For this reason it isn't recommended to use lambdas in a VPC for interactive web apps that need to be responsive. This is likely to be less of a problem for REST APIs that are invoked programmatically.
 
