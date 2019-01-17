@@ -76,6 +76,16 @@ val config = ApplicationConfig(
             description = "Development stage",
             deployOnUpdate = true
         )
+    ),
+    vpcConfig = VpcConfig(
+        subnetIds = listOf(
+            "subnet123",
+            "subnet245"
+        ),
+        securityGroupIds = listOf(
+            "securityGroupABC",
+            "securityGroupCDE"
+        )
     )
 )
 ```
