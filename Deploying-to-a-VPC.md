@@ -43,7 +43,43 @@ In order to run the lambda in a VPC you must define two parameters in the `ApiSt
 The easiest way to build the parameter values is using CloudFormation functions `Join` and `Ref` to reference the VPC and subnet definitions in the CloudFormation file. The following example shows the definition of a VPC and three subnets in `root.template` and also shows how the VPC parameters can be passed to the lambda function:
 
 ```yaml
-TODO: insert example CF config
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.1.0.0/16
+      Tags:
+        - Key: Name
+          Value: ExampleVpc
+
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.1.10.0/24
+      AvailabilityZone: !Select [ 0, !GetAZs ]
+
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.1.20.0/24
+      AvailabilityZone: !Select [ 1, !GetAZs ]
+
+  SubnetC:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: 10.1.30.0/24
+      AvailabilityZone: !Select [ 2, !GetAZs ]
+
+  ApiStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "https://s3-${AWS::Region}.amazonaws.com/${bucketPrefix}foo.code/foo.template"
+      Parameters:
+        LambdaRole: !GetAtt LambdaRole.Arn
+        VpcSubnetIds: !Join [",", [!Ref SubnetA, !Ref SubnetB, !Ref SubnetC]]
+        VpcSecurityGroupIds: !GetAtt VPC.DefaultSecurityGroup
 ```
 
 Cold Starts in a VPC
