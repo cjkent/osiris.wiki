@@ -32,7 +32,7 @@ val config = ApplicationConfig(
 
 Creating a VPC in an Osiris Application
 =======================================
-If the VPC is being created as part of the application then it can be defined in the application CloudFormation files. See [[this page|Creating AWS Resources]] for more details about creating other AWS resources in the Osiris configuration files.
+If the VPC is being created as part of the application then it can be defined in the application CloudFormation files. See [[here|Creating AWS Resources]] for more details about creating other AWS resources in the Osiris configuration files.
 
 When a lambda function runs in a VPC there are two settings that must be configured - the IDs of the subnets in which the lambda can be created and the IDs of the security groups to which it requires access.
 
