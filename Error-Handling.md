@@ -15,3 +15,19 @@ The class `HttpException` is an abstract exception type that includes an HTTP st
 # Arbitrary Exception Types
 
 The mapping of arbitrary exception types to HTTP statuses can be done using [[filters|Filters]]. A higher-level way do do it might be provided in future.
+
+# Logging Exceptions
+
+If an exception is handled by Osiris and mapped to a response status then it is not logged. If you wish to log these exceptions then this can be done using a filter:
+
+```kotlin
+filter { req, handler ->
+    try {
+        handler(req)
+    } catch(e: Exception) {
+        log.info("Exception handled", e)
+        // This will be handled by the default Osiris error handler
+        throw e
+    }
+}
+```
