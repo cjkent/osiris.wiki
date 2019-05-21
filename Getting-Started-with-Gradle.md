@@ -1,3 +1,7 @@
+Requirements
+============
+Gradle 5.0 or later (tested with 5.4.1).
+
 Creating a Project
 ==================
 Osiris includes two Gradle plugins. The first plugin is only used to generate a new project. The other plugin builds the project artifacts, generates the configuration files and deploys the application to AWS.
