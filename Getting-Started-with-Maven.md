@@ -54,22 +54,13 @@ This builds the project and deploys the application to AWS. You should see outpu
 [INFO] ------------------------------------------------------------------------
 ```
 
-Scroll the terminal up and you should see some lines similar to this:
+The project is now deployed to AWS and available via a public URL. Enter the following command in the terminal to open a browser pointing at the application:
 
 ```
-[INFO] Deployed to stage 'dev' at https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/
-[INFO] Deployed to stage 'prod' at https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/prod/
+mvn osiris:open -f core -Dstage=dev -Dendpoint=/helloworld
 ```
 
-The REST API is now live at the URL shown in the output, `https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/` in the example above. 
-
-Paste this into a browser, replacing `iogf3pnsmb` with the value from your terminal, and press enter:
-
-```
-https://iogf3pnsmb.execute-api.eu-west-1.amazonaws.com/dev/helloworld
-```
-
-You should see some JSON containing "hello, world!" in the browser.
+You should see a JSON object `{ “message”: “hello, world!” }` in the browser.
 
 The deployment process uses AWS CloudFormation to define the resources needed by the API as a single, atomic unit (known as a CloudFormation "stack"). The resources should not be edited or deleted individually using the AWS consoles for the resources (for example the API Gateway console or the Lambda console). This will confuse CloudFormation and cause subsequent updates to fail.
 
