@@ -87,4 +87,4 @@ Requests with a method of POST or PUT normally contain a body containing data, f
 
 Binary MIME Types
 -----------------
-If you want to pass binary data to your endpoints in you must tell API Gateway which MIME types should be treated as binary. This is done using the `binaryMimeTypes` property of the `ApplicationConfig`. See [here](Deploying-an-API.md#Application-Configuration) for details.
+If you want to pass binary data to your endpoints in you must tell API Gateway which MIME types should be treated as binary. This is done using the `binaryMimeTypes` property of API definition.

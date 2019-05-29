@@ -44,7 +44,6 @@ authConfig | Configuration of any external authorisation mechanism. See [here](A
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
 bucketPrefix | Prefix used for bucket names to ensure they are unique. S3 buckets must be unique across all accounts within a region. This prefix can be used to prevent bucket name clashes by (for example) prepending the company name to the buckets that are created by Osiris. Optional
-binaryMimeTypes | The MIME types that should be treated as binary by API Gateway. Optional
 vpcConfig | The VPC subnets and security groups to which the application code requires access
 
 stages
