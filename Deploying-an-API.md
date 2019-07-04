@@ -51,7 +51,7 @@ stages
 The `stages` section controls three things:
 
 * The stages to which the API is deployed
-* The stage variables available to the code as environment variables
+* The stage variables available to the code from the `stageVariables` map on the request
 * Which stages the API is deployed to when it is updated
 
 The configuration property `deployOnUpdate` controls whether the API is deployed to a stage when the application is redeployed. When an application is deployed for the first time it is deployed to all stages defined in the configuration. 
