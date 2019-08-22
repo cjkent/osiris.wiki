@@ -75,7 +75,7 @@ SubnetC:
 ApiStack:
   Type: AWS::CloudFormation::Stack
   Properties:
-    TemplateURL: !Sub "https://s3-${AWS::Region}.amazonaws.com/${codeBucket}/foo.template"
+    TemplateURL: !Sub "https://s3-${AWS::Region}.amazonaws.com/${codeS3Bucket}/foo.template"
     Parameters:
       LambdaRole: !GetAtt LambdaRole.Arn
       VpcSubnetIds: !Join [",", [!Ref SubnetA, !Ref SubnetB, !Ref SubnetC]]
