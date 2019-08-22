@@ -43,7 +43,7 @@ lambdaName | The name of the lambda function. Optional. If the name is not speci
 authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
-bucketPrefix | Prefix used for bucket names to ensure they are unique. S3 buckets must be unique across all accounts within a region. This prefix can be used to prevent bucket name clashes by (for example) prepending the company name to the buckets that are created by Osiris. Optional
+bucketSuffix | Suffix used for bucket names to prevent name clashes, as S3 bucket names must be globally unique. By default this is a random string but it can be changed to any value you choose (for example a company name) as long as it results in globally unique bucket names.
 vpcConfig | The VPC subnets and security groups to which the application code requires access
 
 stages
