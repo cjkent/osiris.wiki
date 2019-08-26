@@ -44,6 +44,7 @@ authConfig | Configuration of any external authorisation mechanism. See [here](A
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
 vpcConfig | The VPC subnets and security groups to which the application code requires access
+layers | The ARNs of the layers that should be used for the Osiris lambda function
 
 stages
 ------
