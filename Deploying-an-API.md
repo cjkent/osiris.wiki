@@ -38,6 +38,7 @@ applicationDescription | A brief description of the application
 stages | The stages to which the API is deployed
 environmentVariables | The environment variables used for configuration
 lambdaTimeout | The maximum number of seconds a lambda function is allowed to run. Defaults to 10
+runtime | The runtime used by the Osiris lambda function. This should not be specified unless you are using a layer that provides a custom runtime. In that case the value should be `LambdaRuntime.Provided`
 lambdaMemorySizeMb | The memory allocated to the lambda function in MB. Defaults to 512
 lambdaName | The name of the lambda function. Optional. If the name is not specified a name is generated
 authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
