@@ -62,13 +62,19 @@ Setting the `cors` flag for an endpoint has two effects:
 * The CORS headers defined in the `cors` block are added to the response (see below)
 
 ### The `cors` Block
-The `cors` block in an API definition specifies the CORS headers that should be added to the response for all CORS-enabled endpoint. There are three properties that can be set in the `cors` block, corresponding to the standard CORS headers. These are `allowOrigins`, `allowMethods` and `allowHeaders`. For example:
+The `cors` block in an API definition specifies the CORS headers that should be added to the response for all CORS-enabled endpoints. There are three properties that can be set in the `cors` block, corresponding to the standard CORS headers. These are `allowOrigin`, `allowMethods` and `allowHeaders`. For example:
 
 ```kotlin
-cors { req ->
-    allowMethods = setOf(HttpMethod.POST)
-    allowOrigin = setOf("*")
-    allowHeaders = setOf(HttpHeaders.CONTENT_TYPE)
+val api = api<FooComponents>(cors = true) {
+
+    cors { req ->
+        allowMethods = setOf(HttpMethod.POST)
+        allowOrigin = setOf("*")
+        allowHeaders = setOf(HttpHeaders.CONTENT_TYPE)
+    }
+
+    get("/foo") {
+    }
 }
 ```
 
@@ -81,12 +87,15 @@ Manually Generating CORS Headers
 In simple cases where there are a small number of CORS endpoints and the requests are all simple then it can be simpler to define the CORS headers in the handler instead of using a `cors` block. For example:
 
 ```kotlin
-// The cors flag is not set for the endpoint so Osiris doesn't handle CORS
-get("/foo") { req ->
-    req.responseBuilder()
-        // Add a CORS header to allow requests from www.example.com
-        .header("Access-Control-Allow-Origins", "www.example.com")
-        .build("hello, world!")
+val api = api<FooComponents> {
+
+    // The cors flag is not set for the endpoint so Osiris doesn't handle CORS
+    get("/foo") { req ->
+        req.responseBuilder()
+            // Add a CORS header to allow requests from www.example.com
+            .header("Access-Control-Allow-Origin", "www.example.com")
+            .build("hello, world!")
+    }
 }
 ```
 
