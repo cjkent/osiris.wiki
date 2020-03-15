@@ -11,6 +11,7 @@
 * [[Static Files|Static Files]]
 * [[Error Handling|Error Handling]]
 * [[Filters|Filters]]
+* [[CORS|CORS]]
 * [[Creating AWS Resources|Creating AWS Resources]]
 * [[Authorization|Authorization]]
 * [[Keep-Alive|Keep-Alive]]
