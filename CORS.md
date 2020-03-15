@@ -22,7 +22,7 @@ CORS support in Osiris is enabled by doing two things:
 * Defining a `cors` block in the API definition
 
 ### The `cors` Flag
-The `cors` flag is a boolean flag that indicates an endpoint should be CORS-enabled. The flag can be set on the API, in which case all endpoints are CORS-enabled, or it can be set on individual endpoints.
+The `cors` flag is a boolean that indicates an endpoint should be CORS-enabled. The flag can be set on the API, in which case all endpoints are CORS-enabled, or it can be set on individual endpoints.
 
 #### Setting `cors = true` on the API 
 
