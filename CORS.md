@@ -14,7 +14,7 @@ The built-in CORS support is useful for APIs where a large number of endpoints m
 
 In simple cases where there are not many CORS endpoints and they do not need preflight requests it is also an option to add the CORS headers to the response manually instead of using the built-in CORS support.
 
-The `cos` Flag and `cors` Block
+The `cors` Flag and `cors` Block
 -------------------------------
 CORS support in Osiris is enabled by doing two things:
 
