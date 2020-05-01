@@ -41,11 +41,12 @@ lambdaTimeout | The maximum number of seconds a lambda function is allowed to ru
 runtime | The runtime used by the Osiris lambda function. This should not be specified unless you are using a layer that provides a custom runtime. In that case the value should be `LambdaRuntime.Provided`
 lambdaMemorySizeMb | The memory allocated to the lambda function in MB. Defaults to 512
 lambdaName | The name of the lambda function. Optional. If the name is not specified a name is generated
-authConfig | Configuration of any external authorisation mechanism. See [here](Authorization.md) for details. Optional
+authConfig | Configuration of any external authorisation mechanism. See [here](Authorization) for details. Optional
 staticFilesBucket | The bucket from which static files are served. If this is not specified a bucket will be created. Optional
 codeBucket | The bucket to which the application jar file is copied for deployment. If this is not specified a bucket will be created. Optional
 vpcConfig | The VPC subnets and security groups to which the application code requires access
 layers | The ARNs of the layers that should be used for the Osiris lambda function. This can contain any of the standard CloudFormation pseudo parameters, e.g. `${AWS::Region}` and `${AWS::AccountId}`.
+binaryMimeTypes | The MIME types that should be treated as binary data. If you return a `ByteArray` from an endpoint it is converted to Base64 and returned to API Gateway. If you want the response to contain binary data then you must tell API Gateway to convert it using this property.
 
 stages
 ------
