@@ -76,7 +76,7 @@ Note: If the content type is changed from the default (`application/json`) then 
 
 If a handler returns a `ByteArray` it is returned as binary data in the response body. Behind the scenes it is serialised to a Base64 string and returned to API Gateway. API Gateway converts it back to binary before returning it to the caller.
 
-If you want to return binary data from your endpoints you must tell API Gateway which MIME types should be treated as binary. This is done using the `binaryMimeTypes` property of the `ApplicationConfig`. See [here](Deploying-an-API.md#Application-Configuration) for details.
+If you want to return binary data from your endpoints you must tell API Gateway which MIME types should be treated as binary. This is done using the `binaryMimeTypes` property of the `ApplicationConfig`. See [here](Deploying-an-API#Application-Configuration) for details.
 
 Controlling Response Headers
 ============================
