@@ -78,7 +78,7 @@ If a handler returns a `ByteArray` it is returned as binary data in the response
 
 If you want to return binary data from your endpoints then API Gateway must know which MIME types should be treated as binary. Most of the common binary MIME types are automatically treated as binary. 
 
-If you need to return binary data that is not one of these types then you must add your type to the list of MIME types that are treated as binary. This is done using the `binaryMimeTypes` property of the `ApplicationConfig`. See [here](Deploying-an-API#Application-Configuration) for details.
+If you need to return binary data that is not one of these types then you must add your type to the list of MIME types that are treated as binary. This is done using the `binaryMimeTypes` property in the API definition.
 
 Controlling Response Headers
 ============================
