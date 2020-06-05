@@ -81,11 +81,3 @@ ApiStack:
       VpcSubnetIds: !Join [",", [!Ref SubnetA, !Ref SubnetB, !Ref SubnetC]]
       VpcSecurityGroupIds: !GetAtt VPC.DefaultSecurityGroup
 ```
-
-Cold Starts in a VPC
-====================
-The so-called "cold start problem" is the delay that occurs when a new instance of the lambda function must be created to handle a request. It is described in more detail [[here|Keep Alive]].
-
-When the lambda is deployed inside a VPC this problem is much worse. This can randomly add a delay of several seconds to the time it takes to handle a request. For this reason it isn't recommended to use lambdas in a VPC for interactive web apps that need to be responsive. This is likely to be less of a problem for REST APIs that are invoked programmatically.
-
-AWS have stated that they're planning to fix this issue in Q1 2019 after which lambdas in a VPC should start as quickly as any other lambda.
