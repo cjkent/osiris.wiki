@@ -93,6 +93,6 @@ val config = ApplicationConfig(
 The `custom-auth2` module in the [Osiris Examples](https://github.com/cjkent/osiris-examples/tree/master/custom-auth) project demonstrates how to do this.
 
 # Writing a Custom Auth Lambda Function
-See the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html#api-gateway-custom-authorizer-lambda-function-create) for the details of how to create a custom authorization lambda.
+See the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) for the details of how to create a custom authorization lambda.
 
 Note: API Gateway support two different types of custom authorization, `TOKEN` and `REQUEST`. Currently only `TOKEN` is supported. See [this issue](https://github.com/cjkent/osiris/issues/58) for details of support for `REQUEST` custom authorization.
