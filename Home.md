@@ -17,4 +17,4 @@ An API can be deployed to AWS or run locally with a single Maven command. It can
 
 See the [[getting started guide|Getting Started]] for an introduction or the [example projects](https://github.com/cjkent/osiris-examples) for examples of how to solve common problems with Osiris.
 
-Osiris is used in production at [CodeScreen](https://www.codescreen.dev/), [CarAlert](https://www.caralert.io/) and [7 Star Raffles](https://www.7starraffles.com/).
+Osiris is used in production at [CodeScreen](https://www.codescreen.dev/) and [7 Star Raffles](https://www.7starraffles.com/).
