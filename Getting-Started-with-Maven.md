@@ -88,7 +88,13 @@ Build and install the project:
 mvn install
 ```
 
-Change into the `local-server` directory and run the local server:
+Change into the `local-server` directory:
+
+```
+cd local-server
+```
+
+Run the local server:
 
 ```
 mvn exec:exec
