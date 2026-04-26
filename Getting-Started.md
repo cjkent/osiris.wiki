@@ -25,7 +25,9 @@ Osiris includes a Maven archetype to generate the project and a plugin to build 
 
 Gradle
 ------
-Osiris includes two Gradle plugins. The first plugin is used to generate the project. The other plugin builds the project artifacts and deploys them to AWS. Please see [[Getting Started with Gradle|Getting-Started-with-Gradle]].
+~~Osiris includes two Gradle plugins. The first plugin is used to generate the project. The other plugin builds the project artifacts and deploys them to AWS. Please see [[Getting Started with Gradle|Getting-Started-with-Gradle]].~~
+
+Gradle is not supported by the current version of Osiris.
 
 Example Projects
 ================
