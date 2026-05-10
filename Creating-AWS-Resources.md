@@ -30,3 +30,20 @@ I some advanced scenarios it is necessary to reference the location where the pr
 
 This can be achieved using the variables `${codeS3Bucket}` and `${codeS3Key}` in `root.temlate`. See the custom authorization project for an [example](https://github.com/cjkent/osiris-examples/blob/59657d3a814acede5aaa657225ae52a96f7ff001/custom-auth/custom-auth1/core/src/main/cloudformation/root.template#L67).
 
+## Referencing Osiris Resources in `root.template`
+In some cases your resource definitions in `root.tempalte` might need to refer to the resources defined by Osiris in `ApiStack`. To allow this, `ApiStack` defines some CloudFormation outputs:
+
+| Output Name         | Output Description                                                      |
+|---------------------|-------------------------------------------------------------------------|
+| `ApiId`             | ID of the API Gateway API                                               |
+| `ApiRootResourceId` | ID of the API Gateway API root resource                                 |
+| `LambdaArn`         | The ARN of the Osiris Lambda function                                   |
+| `LambdaVersionArn`  | The ARN of the Osiris Lambda function version                           |
+| `CodeS3Bucket`      | The name of the bucket containing the code                              |
+| `CodeS3Key`         | The key used to store the jar file containing the code in the S3 bucket |
+
+These values can be referenced from `root.template` using the syntax:
+
+```yaml
+!GetAtt ApiStack.Outputs.ApiRootResourceId
+```
